@@ -70,7 +70,7 @@ class PowerValidationTests(unittest.TestCase):
 
     def test_connectivity_guide_covers_radio_and_telephony_gates(self):
         guide = (ROOT / "docs/PHONE_CONNECTIVITY_BRINGUP.md").read_text(encoding="utf-8")
-        for term in ("Wi-Fi", "Bluetooth", "ModemManager", "VoLTE", "SMS", "contacts", "BLOCKED"):
+        for term in ("Wi-Fi", "Bluetooth", "ModemManager", "NetworkManager", "VoLTE", "SMS", "contacts", "BLOCKED"):
             with self.subTest(term=term):
                 self.assertIn(term, guide)
 

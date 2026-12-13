@@ -15,6 +15,10 @@ class PowerValidationTests(unittest.TestCase):
             "hardware/power-validation/USB_TEST_RESULTS.md",
             "scripts/collect_power_status.sh",
             "scripts/usb_power_test.sh",
+            "scripts/thermal_soak_test.sh",
+            "scripts/phone_connectivity_diagnostics.sh",
+            "hardware/power-validation/THERMAL_STABILITY.md",
+            "docs/PHONE_CONNECTIVITY_BRINGUP.md",
         ):
             with self.subTest(name=name):
                 path = ROOT / name
@@ -53,6 +57,22 @@ class PowerValidationTests(unittest.TestCase):
         self.assertIn("bs=1M count=32", content)
         self.assertNotIn("of=/dev/sd", content)
         self.assertIn("not electrical certification", content)
+
+    @unittest.skipUnless(shutil.which("bash"), "bash is unavailable")
+    def test_connectivity_diagnostics_script_has_valid_bash_syntax(self):
+        result = subprocess.run(
+            ["bash", "-n", str(ROOT / "scripts/phone_connectivity_diagnostics.sh")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_connectivity_guide_covers_radio_and_telephony_gates(self):
+        guide = (ROOT / "docs/PHONE_CONNECTIVITY_BRINGUP.md").read_text(encoding="utf-8")
+        for term in ("Wi-Fi", "Bluetooth", "ModemManager", "VoLTE", "SMS", "contacts", "BLOCKED"):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
 
     @unittest.skipUnless(shutil.which("bash"), "bash is unavailable")
     def test_usb_test_script_has_valid_bash_syntax(self):

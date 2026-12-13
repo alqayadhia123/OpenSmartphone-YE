@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -10,7 +12,9 @@ class PowerValidationTests(unittest.TestCase):
             "hardware/power-validation/README.md",
             "hardware/power-validation/TEST_PROTOCOL.md",
             "hardware/power-validation/MEASUREMENT_TEMPLATE.csv",
+            "hardware/power-validation/USB_TEST_RESULTS.md",
             "scripts/collect_power_status.sh",
+            "scripts/usb_power_test.sh",
         ):
             with self.subTest(name=name):
                 path = ROOT / name
@@ -21,6 +25,25 @@ class PowerValidationTests(unittest.TestCase):
         readme = (ROOT / "hardware/power-validation/README.md").read_text(encoding="utf-8")
         self.assertIn("No physical CM5/CM5IO measurements have been performed", readme)
         self.assertIn("4.75 V to 5.25 V", readme)
+
+    def test_usb_test_script_is_bounded_and_not_a_raw_device_writer(self):
+        script = ROOT / "scripts/usb_power_test.sh"
+        content = script.read_text(encoding="utf-8")
+        self.assertIn("RESULT=SOFTWARE_CHECKS_CLEAN", content)
+        self.assertIn("DURATION -le 3600", content)
+        self.assertIn("bs=1M count=32", content)
+        self.assertNotIn("of=/dev/sd", content)
+        self.assertIn("not electrical certification", content)
+
+    @unittest.skipUnless(shutil.which("bash"), "bash is unavailable")
+    def test_usb_test_script_has_valid_bash_syntax(self):
+        result = subprocess.run(
+            ["bash", "-n", str(ROOT / "scripts/usb_power_test.sh")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

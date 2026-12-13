@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from opensmartphone.resources import load_catalog, list_resources, download_resource
+from opensmartphone.resources import load_catalog, list_resources, download_resource\nfrom opensmartphone.cli import main
 
 
 class ResourceCatalogTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class ResourceCatalogTests(unittest.TestCase):
             self.assertEqual(provenance["commit"], "abc123")
             self.assertIn("No build", provenance["note"])
 
-    def test_existing_destination_is_not_overwritten(self):
+    def test_cli_resource_list_smoke(self):\n        output = StringIO()\n        with redirect_stdout(output):\n            self.assertEqual(main(["resource-list"]), 0)\n        self.assertIn("modemmanager", output.getvalue())\n\n    def test_existing_destination_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "libqmi").mkdir()

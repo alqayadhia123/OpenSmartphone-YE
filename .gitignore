@@ -1,0 +1,17 @@
+.DS_Store
+*.kicad_prl
+*.kicad_pro-bak
+*.FCStd1
+*.FCBak
+build/
+dist/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated local component database and KiCad validation reports
+data/components/components.sqlite3
+hardware/kicad/**/*-erc.rpt
+hardware/kicad/**/*-drc.rpt
+hardware/kicad/manufacturing/

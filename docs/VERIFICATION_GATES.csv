@@ -1,0 +1,8 @@
+gate_id,stage,mandatory,exit_criteria,required_evidence_level,linked_test_ids,status,reviewer,reviewed_utc,decision_record,notes
+G0,Configuration and source baseline,yes,Canonical baseline plus archive disposition and reviewed requirements/test baseline,ASSUMED,CFG-BASELINE-001,NOT_OPEN,,,,Administrative gate; ASSUMED is an N/A sentinel here and cannot substantiate hardware claims
+G1,Linux boot and base I/O,yes,10 cold boots and 10 warm reboots with image SHA-256 and per-cycle logs,VERIFIED_PHYSICAL,HW-BOOT-001,NOT_OPEN,,,,No target board evidence attached
+G2,Power integrity,yes,Board 5 V rail stays 4.75-5.25 V under startup and defined load; get_throttled 0x0; no unexplained reset,VERIFIED_PHYSICAL,PWR-BOOT-001;PWR-STATUS-001,NOT_OPEN,,,,Scope capture and software telemetry both required
+G3,USB and storage,yes,Bounded read-write-read checksum test with no USB resets or filesystem errors,VERIFIED_PHYSICAL,USB-STRESS-001,NOT_OPEN,,,,Use identified mounted disposable filesystem
+G4,Display and input,yes,Exact panel/controller and brightness/input load recorded; display and touch work; G2 remains satisfied,VERIFIED_PHYSICAL,DISP-IO-001,NOT_OPEN,,,,Panel/controller must be identified
+G5,Cellular and telephony,yes,Operator-specific registration/data; SMS and voice/two-way audio where supported or approved scope exclusion,VERIFIED_PHYSICAL,CELL-DATA-001;CELL-VOICE-SMS-001,NOT_OPEN,,,,Exact modem firmware SIM and operator evidence required
+G6,Battery and charging safety,yes,Independent review of cell charger protection thermal mechanical fault and regulatory assumptions before battery energization,VERIFIED_PHYSICAL,SAFE-BAT-001,NOT_OPEN,,,,Safety sign-off prerequisite; no battery tests authorized

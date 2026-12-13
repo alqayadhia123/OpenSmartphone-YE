@@ -1,0 +1,10 @@
+* OpenSmartphone-YE LED indicator training example
+* Assumptions: 5 V source, 330 ohm resistor, generic red LED model.
+* Simulation is illustrative only; replace model and values using selected datasheets.
+V1 VIN 0 DC 5
+R1 VIN LED_A 330
+D1 LED_A 0 DRED
+.model DRED D(Is=1e-20 N=2 Rs=5)
+.op
+.print op V(VIN) V(LED_A) I(V1)
+.end

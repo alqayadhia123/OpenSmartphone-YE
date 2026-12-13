@@ -1,5 +1,5 @@
 gate_id,stage,mandatory,exit_criteria,required_evidence_level,linked_test_ids,status,reviewer,reviewed_utc,decision_record,notes
-G0,Configuration and source baseline,yes,Canonical baseline plus archive disposition and reviewed requirements/test baseline,VERIFIED_PHYSICAL,CFG-BASELINE-001,NOT_OPEN,,,,Governance review artifact required; physical level is not applicable and must be explicitly scoped
+G0,Configuration and source baseline,yes,Canonical baseline plus archive disposition and reviewed requirements/test baseline,ASSUMED,CFG-BASELINE-001,NOT_OPEN,,,,Administrative gate; ASSUMED is an N/A sentinel here and cannot substantiate hardware claims
 G1,Linux boot and base I/O,yes,10 cold boots and 10 warm reboots with image SHA-256 and per-cycle logs,VERIFIED_PHYSICAL,HW-BOOT-001,NOT_OPEN,,,,No target board evidence attached
 G2,Power integrity,yes,Board 5 V rail stays 4.75-5.25 V under startup and defined load; get_throttled 0x0; no unexplained reset,VERIFIED_PHYSICAL,PWR-BOOT-001;PWR-STATUS-001,NOT_OPEN,,,,Scope capture and software telemetry both required
 G3,USB and storage,yes,Bounded read-write-read checksum test with no USB resets or filesystem errors,VERIFIED_PHYSICAL,USB-STRESS-001,NOT_OPEN,,,,Use identified mounted disposable filesystem

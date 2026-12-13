@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .resources import DOWNLOAD_ROOT, RESOURCE_ID, load_catalog
 
-_PROGRESS = re.compile(r"(\\d{1,3})%")
+_PROGRESS = re.compile(r"([0-9]{1,3})%")
 
 
 class HubService:
@@ -26,6 +26,7 @@ class HubService:
         self._by_id = {item["id"]: item for item in self._catalog}
         self._lock = threading.RLock()
         self._jobs = {}
+        self._active_resources = set()
 
     def search(self, query: str = "", category: str = "all"):
         needle = query.strip().casefold()
@@ -54,7 +55,10 @@ class HubService:
             raise ValueError("Invalid resource id")
         if resource_id not in self._by_id:
             raise ValueError("Unknown resource id")
-        destination = (self.root / resource_id).resolve()
+        candidate = self.root / resource_id
+        if candidate.is_symlink():
+            raise ValueError("Refusing to follow a symbolic-link download path")
+        destination = candidate.resolve()
         if destination.parent != self.root:
             raise ValueError("Unsafe download destination")
         return destination
@@ -62,8 +66,10 @@ class HubService:
     def start_download(self, resource_id: str):
         item = self._by_id.get(resource_id)
         destination = self._destination(resource_id)
-        if destination.exists():
-            raise FileExistsError("This project is already present in Downloads")
+        with self._lock:
+            if destination.exists() or resource_id in self._active_resources:
+                raise FileExistsError("This project is already present or downloading")
+            self._active_resources.add(resource_id)
         job_id = uuid.uuid4().hex
         job = {
             "id": job_id, "resource_id": resource_id, "name": item["name"],
@@ -133,7 +139,7 @@ class HubService:
                 "note": "Source downloaded only. No build, install, execution, security audit, or license clearance is implied."
             }
             (destination / "OPENSOURCE_HUB_PROVENANCE.json").write_text(
-                json.dumps(provenance, indent=2) + "\\n", encoding="utf-8"
+                json.dumps(provenance, indent=2) + chr(10), encoding="utf-8"
             )
             with self._lock:
                 job.update(status="complete", progress=100, message="Download verified; source only",
@@ -151,6 +157,7 @@ class HubService:
             with self._lock:
                 job["process"] = None
                 cancelled_or_failed = job["status"] in ("cancelled", "failed")
+                self._active_resources.discard(job["resource_id"])
             if cancelled_or_failed and destination.exists():
                 shutil.rmtree(destination, ignore_errors=True)
 

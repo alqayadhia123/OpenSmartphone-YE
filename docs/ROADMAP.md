@@ -11,7 +11,9 @@
 - [x] Component catalogue CSV and SQLite generator.
 - [x] KiCad project source/license review.
 - [x] Conditional KiCad CLI validation helper.
+- [x] Strict Gerber/Excellon export script with ERC/DRC gate, manifest, ZIP and SHA-256.
 - [ ] Create native KiCad LED project and validate ERC/DRC on an installed KiCad version.
+- [ ] Inspect all exported Gerber/drill layers in Gerber Viewer.
 - [ ] Select and document the first real compute/modem carrier hardware.
 
 ## v0.4 — board bring-up (blocked on board selection)

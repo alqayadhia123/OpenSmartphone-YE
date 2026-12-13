@@ -101,3 +101,14 @@ Project-wide license is undecided. No third-party source code or KiCad board fil
 ## Application Center and APK support
 
 The proposed [Application Center and application catalog](docs/APP_STORE_AND_APPLICATION_CATALOG.md) separates Linux packages from Android APKs. APKPure is documented as an optional external Android source, not a trusted system repository. The current Linux-first CM5 direction does not yet provide a validated Android runtime or APK installer; Android app installation remains gated on platform validation. No APKPure client, APK binaries, graphical store, or application installations are included at this stage.
+
+
+## Open Source Hub — downloadable libraries and projects
+
+The curated [Open Source Hub catalog](data/resources/catalog.json) and [download workflow](docs/OPEN_SOURCE_HUB.md) let a developer list and shallow-clone selected upstream source repositories from the project CLI. Downloads go to `downloads/resources/<resource-id>`; each clone records its resolved commit SHA and provenance. This downloads source only: it does not install packages, build code, run scripts, or prove license clearance or CM5 compatibility.
+
+```sh
+PYTHONPATH=src python -m opensmartphone.cli resource-list
+PYTHONPATH=src python -m opensmartphone.cli resource-download libqmi
+```
+

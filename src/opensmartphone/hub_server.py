@@ -50,10 +50,13 @@ def make_handler(service):
                 return False
             origin = self.headers.get("Origin")
             if origin:
-                parsed = urlparse(origin)
-                if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost"):
-                    return False
-                if parsed.port not in (None, self.server.server_port):
+                try:
+                    parsed = urlparse(origin)
+                    if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost"):
+                        return False
+                    if parsed.port not in (None, self.server.server_port):
+                        return False
+                except ValueError:
                     return False
             return True
 
@@ -65,7 +68,10 @@ def make_handler(service):
             if length < 0 or length > 4096:
                 raise ValueError("Request body too large")
             raw = self.rfile.read(length)
-            return json.loads(raw.decode("utf-8")) if raw else {}
+            value = json.loads(raw.decode("utf-8")) if raw else {}
+            if not isinstance(value, dict):
+                raise ValueError("JSON request body must be an object")
+            return value
 
         def do_GET(self):
             if not self._allowed_origin():

@@ -124,3 +124,17 @@ PYTHONPATH=src python -m opensmartphone.cli resource-download libqmi
 - [Blank CM5 power measurement template](data/measurements/cm5_bench_power_template.csv)
 
 All hardware values are provisional until matched to exact board/module datasheets and physical measurement. No hardware gate is passed by these documents alone.
+
+## Graphical Open Source Hub
+
+A responsive Arabic RTL phone UI is now available through a loopback-only local service. It supports catalog search/filtering, project details, source-download progress and cancellation, managed-download listing, provenance review, storage usage and safe deletion of managed downloads.
+
+See [Graphical Open Source Hub documentation](docs/OPEN_SOURCE_HUB_UI.md).
+
+Run from the repository root:
+
+```sh
+PYTHONPATH=src python -m opensmartphone.hub_server --host 127.0.0.1 --port 8765
+```
+
+Open http://127.0.0.1:8765/ on the same device. The UI is browser-based and packaged with the Python project; native Phosh/GTK integration and CM5 touch-device validation remain future gates. Downloads are source-only and are never installed or executed.

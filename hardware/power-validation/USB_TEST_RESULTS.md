@@ -81,3 +81,73 @@ Do not interpret `PSU_MAX_CURRENT=5000` as a USB port current limit or as a way 
 ## Test record
 
 For every run, record the exact CM5 variant, CM5IO revision, PSU model, cable, EEPROM/bootloader version, OS/kernel, USB device model and filesystem, mount point, duration, write rounds, attached peripherals, ambient temperature, analyzer/scope models and probe settings. Change one hardware variable per run.
+
+
+## Identify the USB flash drive with lsusb
+
+Perform this identification before running the filesystem workload. Do not assume the first new USB line is the storage device if a hub or another peripheral was connected at the same time.
+
+1. Save the current USB device list **before** inserting the flash drive:
+
+   ```sh
+   lsusb | sort > /tmp/usb-before.txt
+   ```
+
+2. Insert the flash drive, wait a few seconds, then save the second list:
+
+   ```sh
+   lsusb | sort > /tmp/usb-after.txt
+   diff -u /tmp/usb-before.txt /tmp/usb-after.txt
+   ```
+
+3. The newly appearing line usually has this form:
+
+   ```text
+   Bus 002 Device 003: ID 0781:5581 Example Manufacturer Flash Drive
+   ```
+
+   In this illustrative example, `0781` is the Vendor ID (VID), `5581` is the Product ID (PID), and `0781:5581` is the USB VID:PID pair. These example values are not a prediction of your device's ID. Record the actual line from your board.
+
+4. Inspect the USB topology and the kernel's block-device mapping:
+
+   ```sh
+   lsusb -t
+   lsblk -o NAME,TRAN,SIZE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL
+   sudo dmesg --ctime | tail -n 40
+   ```
+
+   Confirm that the new device is associated with the intended storage block device and that `TRAN` is `usb`. The block device (for example `/dev/sda`) and its mounted partition (for example `/dev/sda1`) are not the same as the USB VID:PID.
+
+5. For a detailed descriptor report, use the actual bus and device numbers from `lsusb`:
+
+   ```sh
+   sudo lsusb -v -s 002:003
+   ```
+
+   Replace `002:003` with the values shown on your board. Bus/device numbers can change after reconnecting; VID:PID is generally the more stable device identifier.
+
+### Interpreting lsusb -t
+
+- `Driver=usb-storage`: the kernel's conventional USB mass-storage driver is bound.
+- `Driver=uas`: USB Attached SCSI is in use for that storage bridge.
+- `480M`, `5000M`, or `10000M`: negotiated USB bus speed shown by the topology; this is not a power/current measurement.
+- A flash drive may use `usb-storage`; many USB-SATA/NVMe enclosures may use `uas`. Do not add a UAS quirk just because a device is USB storage.
+
+**Do not change `cmdline.txt` or add `usb-storage.quirks=VID:PID:u` at this stage.** Consider that workaround only if the exact device is shown with `Driver=uas`, repeatable UAS-related resets/errors are present, and a controlled A/B test is planned. Record the original boot command line and keep a recovery path before changing boot configuration.
+
+### Evidence to capture
+
+Save these outputs with the test record:
+
+```sh
+{
+  date --iso-8601=seconds
+  lsusb
+  lsusb -t
+  lsblk -o NAME,TRAN,SIZE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL
+  sudo dmesg --ctime | tail -n 40
+} > usb-device-identification.txt 2>&1
+sha256sum usb-device-identification.txt > usb-device-identification.txt.sha256
+```
+
+Only after the VID:PID, USB topology, block device, filesystem and mount point agree should you pass the confirmed mount point to `scripts/usb_power_test.sh`. Never pass a raw device path such as `/dev/sda`; the test accepts a mounted filesystem path.

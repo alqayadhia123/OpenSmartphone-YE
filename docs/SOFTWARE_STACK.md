@@ -8,7 +8,7 @@
 | Cellular | ModemManager + libqmi/libmbim | Modem control | Exact modem protocol and firmware |
 | Applications | GTK/libadwaita or Qt/QML | Native mobile apps | UI decision and hardware acceleration |
 | Embedded UI | LVGL | Optional MCU display | Only if a separate controller is added |
-| PCB | KiCad | Schematic and PCB | Datasheets and ERC/DRC |
+| PCB | KiCad | Schematic and PCB | Datasheets, ERC/DRC and manufacturer rules |
 | Enclosure | FreeCAD | Mechanical design | Thermal, antenna and mechanical constraints |
 
 ## Exclusions
@@ -16,3 +16,4 @@
 - No Google Mobile Services or Play Store bundling without applicable agreements and certification.
 - The Python modem simulator is test tooling only; it does not implement AT/QMI/MBIM and never transmits.
 - The optional ModemManager probe is read-only (`mmcli -L`) and does not initiate a connection.
+- KiCad learning materials and generic BOM data are not a production phone PCB or an approved component list.

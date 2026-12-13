@@ -44,6 +44,27 @@ The first bench power-validation platform is the official CM5 IO Board with CM5.
 
 The [connectivity bring-up guide](docs/PHONE_CONNECTIVITY_BRINGUP.md) defines isolated Wi-Fi, Bluetooth, cellular-data, voice/SMS, contacts, phone UI and combined-load gates. The read-only inventory script is [scripts/phone_connectivity_diagnostics.sh](scripts/phone_connectivity_diagnostics.sh); it discovers host interfaces and saves a report with a SHA-256 manifest but does not enable radios, connect, pair or transmit. Physical radio, SIM, voice and application validation remain NOT TESTED until evidence is collected on the CM5IO and exact peripherals. Do not assume the CM5 SKU includes wireless, or that LTE data support implies voice/VoLTE support. See the [mmcli SIM PIN/PUK, SMS and voice test procedure](docs/MMCLI_SIM_SMS_VOICE_TEST.md) for guarded local commands and evidence criteria.
 
+## ModemManager read-only integration
+
+The read-only Python adapter provides `modem-probe` and `modem-inspect INDEX` commands. It normalizes selected ModemManager JSON fields while omitting common SIM/device identifiers. A single snapshot is labeled `BENCH_PARTIAL`; it does not prove packet data, SMS, voice, VoLTE or RF compliance. See [ModemManager adapter documentation](docs/MODEMMANAGER_ADAPTER.md). Example:
+
+```sh
+PYTHONPATH=src python -m opensmartphone.cli modem-probe
+PYTHONPATH=src python -m opensmartphone.cli modem-inspect 0\n# Store a privacy-minimized BENCH_PARTIAL observation in SQLite:\nPYTHONPATH=src python -m opensmartphone.cli modem-record 0 --db artifacts/modem-observations.sqlite3
+```
+
+## Open-source references and LTE benchmark
+
+Reference-project review and reuse boundaries are documented in [REFERENCE_PROJECT_COMPARISON.md](docs/REFERENCE_PROJECT_COMPARISON.md). An anonymized, aggregated LTE dataset from the MIT-licensed [Altair project](https://github.com/jbejart/Altair) is included under [data/benchmarks/altair_lte](data/benchmarks/altair_lte/README.md), with upstream attribution and license. It is external reference data, not CM5 or Yemen field evidence.
+
+Run the offline comparison (Python 3.10+, standard library only):
+
+```sh
+python scripts/analyze_lte_benchmark.py
+```
+
+The tool compares RSRP, RSRQ and RSSI means per anonymized device against aligned NEMO reference intervals, producing bias, MAE, RMSE and Pearson r in `artifacts/lte-benchmark/`. Results are explicitly labeled `SIMULATED`. No modem, SIM, RF transmitter, GPS, or network is accessed. Do not use this dataset to claim Yemen coverage or carrier compatibility.
+
 ## KiCad hardware design and fabrication
 
 See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), [component catalogue](data/components/README.md), and [fabrication release procedure](docs/KICAD_FABRICATION_RELEASE.md).
@@ -75,3 +96,45 @@ Do not connect unverified battery/charging circuits or transmit with uncertified
 ## License
 
 Project-wide license is undecided. No third-party source code or KiCad board files have been copied in this scaffold. Do not redistribute combined derivative work until licensing is resolved.
+
+
+## Application Center and APK support
+
+The proposed [Application Center and application catalog](docs/APP_STORE_AND_APPLICATION_CATALOG.md) separates Linux packages from Android APKs. APKPure is documented as an optional external Android source, not a trusted system repository. The current Linux-first CM5 direction does not yet provide a validated Android runtime or APK installer; Android app installation remains gated on platform validation. No APKPure client, APK binaries, graphical store, or application installations are included at this stage.
+
+
+## Open Source Hub — downloadable libraries and projects
+
+The curated [Open Source Hub catalog](data/resources/catalog.json) and [download workflow](docs/OPEN_SOURCE_HUB.md) let a developer list and shallow-clone selected upstream source repositories from the project CLI. Downloads go to `downloads/resources/<resource-id>`; each clone records its resolved commit SHA and provenance. This downloads source only: it does not install packages, build code, run scripts, or prove license clearance or CM5 compatibility.
+
+```sh
+PYTHONPATH=src python -m opensmartphone.cli resource-list
+PYTHONPATH=src python -m opensmartphone.cli resource-download libqmi
+```
+
+
+## v0.4 architecture and hardware evidence pack
+
+- [Repository governance and SSOT](docs/REPOSITORY_GOVERNANCE_AND_SSOT.md)
+- [Subsystem ICD and power sequencing](docs/SUBSYSTEM_INTERFACE_MATRIX.md)
+- [Transient power and bench protocol](docs/TRANSIENT_POWER_AND_BENCH_PROTOCOL.md)
+- [Yemen regional cellular validation](docs/REGIONAL_CELLULAR_VALIDATION_YE.md)
+- [Engineering risk register](docs/ENGINEERING_RISK_REGISTER.md)
+- [Requirements traceability and exit gates](docs/TRACEABILITY_AND_EXIT_GATES.md)
+- [Blank CM5 power measurement template](data/measurements/cm5_bench_power_template.csv)
+
+All hardware values are provisional until matched to exact board/module datasheets and physical measurement. No hardware gate is passed by these documents alone.
+
+## Graphical Open Source Hub
+
+A responsive Arabic RTL phone UI is now available through a loopback-only local service. It supports catalog search/filtering, project details, source-download progress and cancellation, managed-download listing, provenance review, storage usage and safe deletion of managed downloads.
+
+See [Graphical Open Source Hub documentation](docs/OPEN_SOURCE_HUB_UI.md).
+
+Run from the repository root:
+
+```sh
+PYTHONPATH=src python -m opensmartphone.hub_server --host 127.0.0.1 --port 8765
+```
+
+Open http://127.0.0.1:8765/ on the same device. On a systemd-based Linux phone, run `sh scripts/install_hub_user.sh` once to install the user service and application-launcher icon; afterwards the hub opens from the phone app grid without a terminal. The UI opens in the browser and is not yet a native Phosh/GTK application. CM5 touch-device validation remains pending. Downloads are source-only and are never installed or executed.

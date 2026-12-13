@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "description": "Curated upstream source repositories for OpenSmartphone-YE. Clone only; no code is installed or executed.",
+  "resources": [
+    {
+      "id": "raspberrypi-linux",
+      "name": "Raspberry Pi Linux Kernel",
+      "category": "kernel",
+      "kind": "project",
+      "platform": ["linux", "arm64", "cm5"],
+      "repository": "https://github.com/raspberrypi/linux.git",
+      "project_page": "https://github.com/raspberrypi/linux",
+      "license_status": "verify upstream LICENSE files before reuse",
+      "size_warning": "very large source tree",
+      "purpose": "Kernel and device-driver reference; select a CM5-compatible branch only after checking official support."
+    },
+    {
+      "id": "networkmanager",
+      "name": "NetworkManager",
+      "category": "networking",
+      "kind": "library",
+      "platform": ["linux", "arm64"],
+      "repository": "https://github.com/NetworkManager/NetworkManager.git",
+      "project_page": "https://github.com/NetworkManager/NetworkManager",
+      "license_status": "verify upstream COPYING and file headers before reuse",
+      "size_warning": "medium source tree",
+      "purpose": "Linux network connection management; normally install from signed distribution packages."
+    },
+    {
+      "id": "modemmanager",
+      "name": "ModemManager",
+      "category": "cellular",
+      "kind": "project",
+      "platform": ["linux", "arm64"],
+      "repository": "https://github.com/linux-mobile-broadband/ModemManager.git",
+      "project_page": "https://github.com/linux-mobile-broadband/ModemManager",
+      "license_status": "verify upstream license and repository status before reuse",
+      "size_warning": "medium source tree",
+      "purpose": "Linux cellular modem management; hardware and modem protocol compatibility must be tested separately."
+    },
+    {
+      "id": "libqmi",
+      "name": "libqmi",
+      "category": "cellular",
+      "kind": "library",
+      "platform": ["linux", "arm64"],
+      "repository": "https://github.com/linux-mobile-broadband/libqmi.git",
+      "project_page": "https://github.com/linux-mobile-broadband/libqmi",
+      "license_status": "verify upstream license before reuse",
+      "size_warning": "small-to-medium source tree",
+      "purpose": "QMI protocol support; use only if the selected modem exposes QMI."
+    },
+    {
+      "id": "libmbim",
+      "name": "libmbim",
+      "category": "cellular",
+      "kind": "library",
+      "platform": ["linux", "arm64"],
+      "repository": "https://github.com/linux-mobile-broadband/libmbim.git",
+      "project_page": "https://github.com/linux-mobile-broadband/libmbim",
+      "license_status": "verify upstream license before reuse",
+      "size_warning": "small-to-medium source tree",
+      "purpose": "MBIM protocol support; use only if the selected modem exposes MBIM."
+    },
+    {
+      "id": "libcamera",
+      "name": "libcamera",
+      "category": "camera",
+      "kind": "library",
+      "platform": ["linux", "arm64"],
+      "repository": "https://github.com/libcamera-org/libcamera.git",
+      "project_page": "https://github.com/libcamera-org/libcamera",
+      "license_status": "verify upstream license and submodule notices before reuse",
+      "size_warning": "large source tree with dependencies",
+      "purpose": "Linux camera pipeline; requires a supported sensor, kernel driver and ISP pipeline."
+    },
+    {
+      "id": "phosh",
+      "name": "Phosh Mobile Shell",
+      "category": "mobile-ui",
+      "kind": "project",
+      "platform": ["linux", "arm64"],
+      "repository": "https://gitlab.gnome.org/World/Phosh/phosh.git",
+      "project_page": "https://gitlab.gnome.org/World/Phosh/phosh",
+      "license_status": "verify upstream license and dependencies before reuse",
+      "size_warning": "medium source tree",
+      "purpose": "Linux mobile shell candidate; not an Android APK runtime."
+    },
+    {
+      "id": "pmbootstrap",
+      "name": "postmarketOS pmbootstrap",
+      "category": "os-tools",
+      "kind": "project",
+      "platform": ["linux"],
+      "repository": "https://github.com/postmarketOS/pmbootstrap.git",
+      "project_page": "https://github.com/postmarketOS/pmbootstrap",
+      "license_status": "verify upstream license before reuse",
+      "size_warning": "medium source tree",
+      "purpose": "Build and development tooling for postmarketOS; does not establish CM5 support by itself."
+    },
+    {
+      "id": "kicad",
+      "name": "KiCad Source",
+      "category": "hardware-design",
+      "kind": "project",
+      "platform": ["linux", "arm64"],
+      "repository": "https://gitlab.com/kicad/code/kicad.git",
+      "project_page": "https://gitlab.com/kicad/code/kicad",
+      "license_status": "verify upstream licensing and third-party components before reuse",
+      "size_warning": "very large source tree",
+      "purpose": "Electronic design automation source; installing the packaged application is preferable to building from source."
+    }
+  ]
+}

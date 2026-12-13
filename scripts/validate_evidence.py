@@ -149,8 +149,11 @@ def validate_gates(path: Path) -> list[str]:
             errors.append(f"{tag}: mandatory must be yes or no")
         if (row.get("status") or "").strip() not in GATE_STATES:
             errors.append(f"{tag}: invalid gate status")
-        if (row.get("required_evidence_level") or "").strip() not in LEVELS:
+        required_level = (row.get("required_evidence_level") or "").strip()
+        if required_level not in LEVELS:
             errors.append(f"{tag}: invalid required_evidence_level")
+        if gate_id in {"G1", "G2", "G3", "G4", "G5", "G6"} and required_level != "VERIFIED_PHYSICAL":
+            errors.append(f"{tag}: hardware gate {gate_id} must require VERIFIED_PHYSICAL")
         if (row.get("status") or "").strip() == "PASS":
             for field in ("reviewer", "reviewed_utc", "decision_record"):
                 if not (row.get(field) or "").strip():

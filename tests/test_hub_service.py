@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from opensmartphone.hub_service import HubService
 from opensmartphone.hub_server import make_handler, serve
+from opensmartphone.cli import main
 
 
 class HubServiceTests(unittest.TestCase):
@@ -95,6 +96,11 @@ class HubServiceTests(unittest.TestCase):
                 server.shutdown()
                 server.server_close()
                 thread.join(timeout=3)
+
+    def test_cli_hub_ui_help_is_available(self):
+        with self.assertRaises(SystemExit) as caught:
+            main(["hub-ui", "--help"])
+        self.assertEqual(caught.exception.code, 0)
 
     def test_server_refuses_non_loopback_bind(self):
         with self.assertRaises(ValueError):

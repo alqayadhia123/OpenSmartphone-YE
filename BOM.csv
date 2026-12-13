@@ -1,0 +1,11 @@
+Designator,Value,Footprint,Layer,Quantity,Category,Notes
+"J1","CM5-DF40C-100DP-A","Connector_Hirose:Hirose_DF40C-100DP-0.4V","F.Cu",1,"compute","موصل Raspberry Pi CM5 الأول (MIPI DSI / USB / GPIO)"
+"J2","CM5-DF40C-100DP-B","Connector_Hirose:Hirose_DF40C-100DP-0.4V","F.Cu",1,"compute","موصل Raspberry Pi CM5 الثاني (PCIe Gen2 / SD / Power)"
+"J3","Quectel_EG25-G_MiniPCIe","Connector_MiniPCIe:MiniPCIe_52Pin","F.Cu",1,"modem","حاضنة مودم LTE الخلوي (USB2.0 D+/D- + PCM/I2S + WAKE/PWRKEY)"
+"J4","NanoSIM_PushPush","Connector_SIM:Nano_SIM_PushPush_6Pin","B.Cu",1,"modem","قارئ شريحة Nano-SIM متصل بخطوط USIM_DATA/CLK/RST للمودم"
+"J5","USB-C_PD_16Pin","Connector_USB:USB_C_Receptacle_16Pin","F.Cu",1,"io","منفذ الشحن والبيانات USB-C مع مقاومات CC1/CC2 5.1k"
+"J6","MIPI_DSI_Display_22Pin","Connector_FFC-FPC:Hirose_FH12-22S-0.5SH","F.Cu",1,"io","واجهة شاشة اللمس 5.5 إنش MIPI DSI 4-Lane + I2C Touch"
+"U2","TI_BQ25895RTWR_BMS","Package_DFN_QFN:WQFN-24-1EP_4x4mm","F.Cu",1,"power","شاحن Li-Po 5A مع مسار الطاقة والوقاية الحرارية NTC"
+"U3","WM8960_I2S_Audio_Codec","Package_DFN_QFN:QFN-32-1EP_5x5mm","F.Cu",1,"io","محول صوت I2S/PCM لمكبر الصوت والميكروفون والمكالمات"
+"ANT1","U.FL_LTE_MAIN_50Ohm","Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT_Vertical","F.Cu",1,"rf","مخرج الهوائي الرئيسي 50 أوم لمودم LTE"
+"ANT2","U.FL_GNSS_DIV","Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT_Vertical","F.Cu",1,"rf","هوائي استقبال التنوع والملاحة GNSS"

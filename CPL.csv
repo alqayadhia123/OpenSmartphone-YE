@@ -1,0 +1,11 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+J1,CM5-DF40C-100DP-A,"Connector_Hirose:Hirose_DF40C-100DP-0.4V",15.00mm,24.00mm,0,top
+J2,CM5-DF40C-100DP-B,"Connector_Hirose:Hirose_DF40C-100DP-0.4V",15.00mm,62.00mm,0,top
+J3,Quectel_EG25-G_MiniPCIe,"Connector_MiniPCIe:MiniPCIe_52Pin",14.00mm,84.00mm,0,top
+J4,NanoSIM_PushPush,"Connector_SIM:Nano_SIM_PushPush_6Pin",50.00mm,92.00mm,0,bottom
+J5,USB-C_PD_16Pin,"Connector_USB:USB_C_Receptacle_16Pin",31.00mm,146.00mm,0,top
+J6,MIPI_DSI_Display_22Pin,"Connector_FFC-FPC:Hirose_FH12-22S-0.5SH",10.00mm,10.00mm,0,top
+U2,TI_BQ25895RTWR_BMS,"Package_DFN_QFN:WQFN-24-1EP_4x4mm",52.00mm,124.00mm,0,top
+U3,WM8960_I2S_Audio_Codec,"Package_DFN_QFN:QFN-32-1EP_5x5mm",52.00mm,70.00mm,0,top
+ANT1,U.FL_LTE_MAIN_50Ohm,"Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT_Vertical",6.00mm,132.00mm,0,top
+ANT2,U.FL_GNSS_DIV,"Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT_Vertical",6.00mm,120.00mm,0,top

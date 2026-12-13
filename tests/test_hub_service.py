@@ -92,7 +92,7 @@ class HubServiceTests(unittest.TestCase):
                 Path(command[-1]).mkdir(parents=True)
                 return FakeProcess(command[-1])
 
-            completed = subprocess.CompletedProcess(["git"], 0, commit + "\\n", "")
+            completed = subprocess.CompletedProcess(["git"], 0, commit, "")
             with patch("opensmartphone.hub_service.subprocess.Popen", side_effect=fake_popen):
                 with patch("opensmartphone.hub_service.subprocess.run", return_value=completed):
                     job = service.start_download("libqmi")

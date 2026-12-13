@@ -19,13 +19,15 @@ ROUNDS=${3:-3}
 [[ $DURATION =~ ^[0-9]+$ && $DURATION -ge 30 && $DURATION -le 3600 ]] || blocked "duration must be 30..3600 seconds"
 [[ $ROUNDS =~ ^[0-9]+$ && $ROUNDS -ge 1 && $ROUNDS -le 20 ]] || blocked "write rounds must be 1..20"
 (( EUID == 0 )) || blocked "run with sudo"
-for c in vcgencmd journalctl findmnt df realpath sha256sum; do command -v "$c" >/dev/null || blocked "$c is unavailable"; done
+for c in vcgencmd journalctl findmnt df realpath sha256sum lsblk; do command -v "$c" >/dev/null || blocked "$c is unavailable"; done
 [[ -d $USB_PATH ]] || blocked "USB path is not a directory"
 MOUNT_TARGET=$(findmnt -n -o TARGET -T "$USB_PATH" 2>/dev/null || true)
 MOUNT_SOURCE=$(findmnt -n -o SOURCE -T "$USB_PATH" 2>/dev/null || true)
 [[ -n $MOUNT_TARGET && $MOUNT_TARGET != "/" ]] || blocked "path is not on a separate mounted filesystem"
 [[ $USB_PATH == "$MOUNT_TARGET" || $USB_PATH == "$MOUNT_TARGET/"* ]] || blocked "resolved path is outside mount target"
 [[ -n $MOUNT_SOURCE ]] || blocked "cannot identify mounted filesystem"
+USB_TRANSPORT=$(lsblk -s -n -o TRAN "$MOUNT_SOURCE" 2>/dev/null | awk 'NF {print; exit}')
+[[ $USB_TRANSPORT == "usb" ]] || blocked "mount source does not resolve to a USB transport (reported: ${USB_TRANSPORT:-unknown}); refusing to write"
 FREE_KB=$(df -Pk "$USB_PATH" | awk 'NR==2 {print $4}')
 [[ $FREE_KB =~ ^[0-9]+$ ]] && (( FREE_KB >= 65536 )) || blocked "need at least 64 MiB free on target"
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)

@@ -2,7 +2,7 @@
 
 Evidence-first, modular, repairable smartphone engineering project.
 
-> Status: v0.2.0 software scaffold. The modem simulator is synthetic only. No hardware prototype, cellular call path, Linux phone image, battery system, or Android port has been validated.
+> Status: v0.3.0 development branch. The modem simulator is synthetic only. No hardware prototype, cellular call path, Linux phone image, battery system, or Android port has been validated.
 
 ## Run checks
 
@@ -16,11 +16,19 @@ scripts\run_tests.bat
 PYTHONPATH=src python -m opensmartphone.cli modem-sim registered
 # Read-only host tool inventory:
 PYTHONPATH=src python -m opensmartphone.cli doctor
-# Optional live ModemManager discovery (read-only):
+# Optional read-only ModemManager discovery:
 PYTHONPATH=src python -m opensmartphone.cli modem-probe
+# Generate local component SQLite database:
+python scripts/build_component_db.py
+# Check KiCad CLI availability / run ERC and DRC when native projects exist:
+python scripts/check_kicad.py
 ```
 
-The simulator never accesses a modem, SIM, serial port, network or RF transmitter. The optional probe calls only `mmcli -L`; it does not register, connect, send SMS or transmit.
+The simulator never accesses a modem, SIM, serial port, network or RF transmitter. The optional modem probe calls only `mmcli -L`; it does not register, connect, send SMS or transmit.
+
+## KiCad hardware design
+
+See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), and [component catalogue](data/components/README.md). The catalogue is generic training data, not an approved purchasing BOM. KiCad ERC/DRC requires `kicad-cli` and native design files.
 
 ## Architecture direction
 
@@ -33,6 +41,7 @@ See:
 - [Hardware selection gate](docs/HARDWARE_SELECTION_GATE.md)
 - [Regional cellular validation](docs/REGIONAL_NETWORK_VALIDATION.md)
 - [Source and license register](docs/research/SOURCE_REGISTER.md)
+- [KiCad project/license review](docs/research/KICAD_PROJECT_REVIEW.md)
 - [License and provenance policy](docs/LICENSE_AND_PROVENANCE.md)
 - [Test matrix](docs/TEST_MATRIX.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -43,4 +52,4 @@ Do not connect unverified battery/charging circuits or transmit with uncertified
 
 ## License
 
-Project-wide license is undecided. No third-party source code is copied in this scaffold. Do not redistribute combined derivative work until licensing is resolved.
+Project-wide license is undecided. No third-party source code or KiCad board files have been copied in this scaffold. Do not redistribute combined derivative work until licensing is resolved.

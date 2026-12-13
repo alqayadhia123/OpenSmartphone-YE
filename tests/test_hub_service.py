@@ -106,6 +106,9 @@ class HubServiceTests(unittest.TestCase):
         self.assertTrue(UI_FILE.is_file())
         self.assertTrue(UI_FILE.with_name("app.css").is_file())
         self.assertTrue(UI_FILE.with_name("app.js").is_file())
+        prototype = Path(__file__).resolve().parents[1] / "prototype" / "ui"
+        for asset in ("index.html", "app.css", "app.js"):
+            self.assertEqual((UI_FILE.parent / asset).read_bytes(), (prototype / asset).read_bytes())
 
     def test_server_refuses_non_loopback_bind(self):
         with self.assertRaises(ValueError):

@@ -15,3 +15,4 @@
 - No AOSP image until board-specific BSP, kernel, device tree, HALs and boot chain exist.
 - No Google Mobile Services or Play Store bundling without applicable agreements and certification.
 - The Python modem simulator is test tooling only; it does not implement AT/QMI/MBIM and never transmits.
+- The optional ModemManager probe is read-only (`mmcli -L`) and does not initiate a connection.

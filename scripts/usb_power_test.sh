@@ -15,7 +15,7 @@ blocked() { echo "RESULT=BLOCKED: $*" >&2; exit 2; }
 [[ $# -ge 2 && $# -le 3 ]] || { usage; exit 2; }
 DURATION=$1
 USB_PATH=$(realpath -e -- "$2") || blocked "USB mount path does not exist"
-ROUNDS=\${3:-3}
+ROUNDS=${3:-3}
 [[ $DURATION =~ ^[0-9]+$ && $DURATION -ge 30 && $DURATION -le 3600 ]] || blocked "duration must be 30..3600 seconds"
 [[ $ROUNDS =~ ^[0-9]+$ && $ROUNDS -ge 1 && $ROUNDS -le 20 ]] || blocked "write rounds must be 1..20"
 (( EUID == 0 )) || blocked "run with sudo"
@@ -34,9 +34,11 @@ mkdir -m 0755 "$OUT" || blocked "cannot create output directory $OUT"
 OUT=$(realpath "$OUT")
 TEST_DIR=$(mktemp -d "$USB_PATH/.opensmartphone-usbtest.XXXXXX") || blocked "cannot create isolated test directory"
 STRESS_PID=""
+IO_PID=""
 START_ISO=$(date --iso-8601=seconds)
 cleanup() {
   if [[ -n $STRESS_PID ]]; then kill "$STRESS_PID" 2>/dev/null || true; wait "$STRESS_PID" 2>/dev/null || true; fi
+  if [[ -n $IO_PID ]]; then kill "$IO_PID" 2>/dev/null || true; wait "$IO_PID" 2>/dev/null || true; fi
   [[ -n $TEST_DIR && -d $TEST_DIR ]] && rm -rf -- "$TEST_DIR"
 }
 trap cleanup EXIT INT TERM
@@ -74,9 +76,10 @@ IO_ERROR=0
     sha256sum "$TEST_FILE" | awk '{print $1}' > "$TEST_DIR/read.sha256"
     cmp -s "$TEST_DIR/write.sha256" "$TEST_DIR/read.sha256"
   done
-) >"$OUT/io.log" 2>&1 || IO_ERROR=1
+) >"$OUT/io.log" 2>&1 &
+IO_PID=$!
 if command -v stress-ng >/dev/null 2>&1; then
-  stress-ng --cpu 1 --timeout "\${DURATION}s" --quiet >"$OUT/stress.log" 2>&1 &
+  stress-ng --cpu 1 --timeout "${DURATION}s" --quiet >"$OUT/stress.log" 2>&1 &
   STRESS_PID=$!
 else
   echo "stress-ng unavailable; CPU stress omitted (no uncontrolled busy loop)." > "$OUT/stress.log"
@@ -92,7 +95,7 @@ for ((t=0; t<DURATION; t++)); do
   V=$(printf '%s\n' "$ADC" | sed -nE 's/.*([0-9]+\.[0-9]+)V.*/\1/p' | tail -n1)
   TH=$(vcgencmd get_throttled 2>/dev/null | sed -n 's/^throttled=//p' | tail -n1)
   TEMP=$(vcgencmd measure_temp 2>/dev/null | sed -nE 's/.*=([0-9]+\.[0-9]+).*/\1/p' | tail -n1)
-  [[ $TH =~ ^0x[0-9a-fA-F]+$ ]] || blocked "invalid get_throttled sample at \${t}s"
+  [[ $TH =~ ^0x[0-9a-fA-F]+$ ]] || blocked "invalid get_throttled sample at ${t}s"
   if [[ $V =~ ^[0-9]+\.[0-9]+$ ]]; then
     if [[ -z $MIN_V ]] || awk -v a="$V" -v b="$MIN_V" 'BEGIN{exit !(a<b)}'; then MIN_V=$V; fi
   else
@@ -103,15 +106,17 @@ for ((t=0; t<DURATION; t++)); do
   PAST=$(( (TH_VALUE & 65536) != 0 ? 1 : 0 ))
   (( NOW )) && UNDER_NOW=1
   (( PAST )) && UNDER_PAST=1
-  printf '%s,%s,%s,%s,%s,%s\n' "$t" "\${V:-NA}" "$TH" "$NOW" "$PAST" "\${TEMP:-NA}" >> "$CSV"
+  printf '%s,%s,%s,%s,%s,%s\n' "$t" "${V:-NA}" "$TH" "$NOW" "$PAST" "${TEMP:-NA}" >> "$CSV"
   sleep 1
 done
+wait "$IO_PID" || IO_ERROR=1
+IO_PID=""
 END_ISO=$(date --iso-8601=seconds)
 journalctl -k -b --since "$START_ISO" --until "$END_ISO" --no-pager > "$OUT/kernel_since_start.log" 2>&1 || true
 grep -iE 'usb|over.?current|under.?voltage|under.?volt|I/O error|uas.*(reset|abort)|reset (high|full|super)-speed|USB disconnect' "$OUT/kernel_since_start.log" > "$OUT/kernel_usb.log" || true
 lsusb -t > "$OUT/lsusb_after.txt" 2>&1 || true
 USB_EVENTS=$(grep -ciE 'USB disconnect|reset (high|full|super)-speed|over.?current|I/O error|uas.*(reset|abort)' "$OUT/kernel_usb.log" || true)
-USB_EVENTS=\${USB_EVENTS:-0}
+USB_EVENTS=${USB_EVENTS:-0}
 FAILURES=()
 [[ -n $MIN_V ]] || blocked "no valid EXT5V_V samples were collected"
 awk -v v="$MIN_V" 'BEGIN{exit !(v<4.75)}' && FAILURES+=("PMIC EXT5V_V sample below 4.75 V (screening only)")
@@ -129,14 +134,14 @@ awk -v v="$MIN_V" 'BEGIN{exit !(v<4.75)}' && FAILURES+=("PMIC EXT5V_V sample bel
   echo "usb_error_pattern_count=$USB_EVENTS"
   echo "filesystem_io_test_error=$IO_ERROR"
   echo "missing_adc_samples=$ADC_MISSING"
-  if (( \${#FAILURES[@]} == 0 )); then
+  if (( ${#FAILURES[@]} == 0 )); then
     echo "RESULT=SOFTWARE_CHECKS_CLEAN"
     echo "LIMITATION=not electrical certification; USB-C current and short rail transients were not measured"
   else
     echo "RESULT=FAIL"
-    printf 'failure=%s\n' "\${FAILURES[@]}"
+    printf 'failure=%s\n' "${FAILURES[@]}"
   fi
 } | tee "$OUT/summary.txt"
 (cd "$OUT" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
 echo "Artifacts: $OUT"
-(( \${#FAILURES[@]} == 0 ))
+(( ${#FAILURES[@]} == 0 ))

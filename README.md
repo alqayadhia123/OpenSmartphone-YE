@@ -44,6 +44,18 @@ The first bench power-validation platform is the official CM5 IO Board with CM5.
 
 The [connectivity bring-up guide](docs/PHONE_CONNECTIVITY_BRINGUP.md) defines isolated Wi-Fi, Bluetooth, cellular-data, voice/SMS, contacts, phone UI and combined-load gates. The read-only inventory script is [scripts/phone_connectivity_diagnostics.sh](scripts/phone_connectivity_diagnostics.sh); it discovers host interfaces and saves a report with a SHA-256 manifest but does not enable radios, connect, pair or transmit. Physical radio, SIM, voice and application validation remain NOT TESTED until evidence is collected on the CM5IO and exact peripherals. Do not assume the CM5 SKU includes wireless, or that LTE data support implies voice/VoLTE support. See the [mmcli SIM PIN/PUK, SMS and voice test procedure](docs/MMCLI_SIM_SMS_VOICE_TEST.md) for guarded local commands and evidence criteria.
 
+## Open-source references and LTE benchmark
+
+Reference-project review and reuse boundaries are documented in [REFERENCE_PROJECT_COMPARISON.md](docs/REFERENCE_PROJECT_COMPARISON.md). An anonymized, aggregated LTE dataset from the MIT-licensed [Altair project](https://github.com/jbejart/Altair) is included under [data/benchmarks/altair_lte](data/benchmarks/altair_lte/README.md), with upstream attribution and license. It is external reference data, not CM5 or Yemen field evidence.
+
+Run the offline comparison (Python 3.10+, standard library only):
+
+```sh
+python scripts/analyze_lte_benchmark.py
+```
+
+The tool compares RSRP, RSRQ and RSSI means per anonymized device against aligned NEMO reference intervals, producing bias, MAE, RMSE and Pearson r in `artifacts/lte-benchmark/`. Results are explicitly labeled `SIMULATED`. No modem, SIM, RF transmitter, GPS, or network is accessed. Do not use this dataset to claim Yemen coverage or carrier compatibility.
+
 ## KiCad hardware design and fabrication
 
 See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), [component catalogue](data/components/README.md), and [fabrication release procedure](docs/KICAD_FABRICATION_RELEASE.md).

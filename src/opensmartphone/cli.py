@@ -3,7 +3,7 @@ import argparse, json
 from .doctor import report
 from .modem import SCENARIOS, scenario
 from .modem_manager import inspect_modem, list_modems
-from .telemetry import record_modem_observation
+from .telemetry import record_modem_observation\nfrom .resources import list_resources, download_resource
 
 def main(argv=None):
     parser=argparse.ArgumentParser(prog="osye",description="OpenSmartphone-YE tools")
@@ -16,9 +16,9 @@ def main(argv=None):
     inspect.add_argument("index")
     record=sub.add_parser("modem-record",help="read modem status and append a privacy-minimized SQLite observation")
     record.add_argument("index")
-    record.add_argument("--db",default="artifacts/modem-observations.sqlite3")
+    record.add_argument("--db",default="artifacts/modem-observations.sqlite3")\n    sub.add_parser("resource-list",help="list curated upstream open-source resources")\n    download=sub.add_parser("resource-download",help="clone an upstream source repository; does not install it")\n    download.add_argument("resource_id")
     args=parser.parse_args(argv)
-    if args.command=="modem-sim": output=scenario(args.scenario).to_dict()
+    if args.command=="resource-list": output=list_resources()\n    elif args.command=="resource-download": output=download_resource(args.resource_id)\n    elif args.command=="modem-sim": output=scenario(args.scenario).to_dict()
     elif args.command=="doctor": output=report()
     elif args.command=="modem-inspect": output=inspect_modem(args.index)
     elif args.command=="modem-record":

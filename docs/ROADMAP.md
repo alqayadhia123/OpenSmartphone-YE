@@ -5,19 +5,26 @@
 - [x] Read-only host tool doctor.
 - [x] Standard-library tests and Windows/Linux test launchers.
 - [x] Source provenance, licensing caveats and CI.
-- [ ] Real ModemManager D-Bus adapter on a supported Linux host.
 
-## v0.3 — board bring-up (blocked on board selection)
+## v0.3.0 — KiCad and hardware design preparation
+- [x] KiCad learning path and LED circuit brief/BOM/SPICE example.
+- [x] Component catalogue CSV and SQLite generator.
+- [x] KiCad project source/license review.
+- [x] Conditional KiCad CLI validation helper.
+- [ ] Create native KiCad LED project and validate ERC/DRC on an installed KiCad version.
+- [ ] Select and document the first real compute/modem carrier hardware.
+
+## v0.4 — board bring-up (blocked on board selection)
 - [ ] Select ARM board using datasheets and support matrix.
 - [ ] Boot reproducible Linux image; record kernel, DTB and bootloader.
 - [ ] Validate display, touch, Wi-Fi and Bluetooth.
 
-## v0.4 — cellular/peripherals (blocked on modem and carrier)
+## v0.5 — cellular/peripherals (blocked on modem and carrier)
 - [ ] LTE attach/data via ModemManager.
 - [ ] GNSS and audio routing.
 - [ ] Voice/SMS/VoLTE only after carrier/device profile confirmation.
 
-## v0.5 — power/mechanical
+## v0.6 — power/mechanical
 - [ ] Reviewed battery/charger/PMIC design and protected bench tests.
 - [ ] KiCad schematic/PCB after interfaces are frozen.
 - [ ] FreeCAD enclosure after thermal and RF constraints are known.

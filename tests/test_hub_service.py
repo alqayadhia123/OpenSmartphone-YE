@@ -1,4 +1,6 @@
 import json
+import io
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -67,6 +69,64 @@ class HubServiceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 service.delete_download("libqmi")
             self.assertTrue(project.exists())
+
+    def test_download_worker_records_commit_and_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            service = HubService(Path(tmp))
+            commit = "b" * 40
+
+            class FakeProcess:
+                def __init__(self, destination):
+                    self.stderr = io.StringIO("Receiving objects: 100% (10/10), done.\\n")
+                    self.destination = Path(destination)
+                def wait(self, timeout=None):
+                    return 0
+                def poll(self):
+                    return None
+                def terminate(self):
+                    return None
+                def kill(self):
+                    return None
+
+            def fake_popen(command, **kwargs):
+                Path(command[-1]).mkdir(parents=True)
+                return FakeProcess(command[-1])
+
+            completed = subprocess.CompletedProcess(["git"], 0, commit + "\\n", "")
+            with patch("opensmartphone.hub_service.subprocess.Popen", side_effect=fake_popen):
+                with patch("opensmartphone.hub_service.subprocess.run", return_value=completed):
+                    job = service.start_download("libqmi")
+                    service._jobs[job["id"]]["thread"].join(timeout=5)
+            final = service.job_status(job["id"])
+            self.assertEqual(final["status"], "complete")
+            self.assertEqual(final["commit"], commit)
+            self.assertEqual([item["id"] for item in service.downloads()], ["libqmi"])
+
+    def test_failed_download_cleans_partial_clone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            service = HubService(Path(tmp))
+
+            class FakeProcess:
+                def __init__(self):
+                    self.stderr = io.StringIO("fatal: simulated clone failure\\n")
+                def wait(self, timeout=None):
+                    return 1
+                def poll(self):
+                    return None
+                def terminate(self):
+                    return None
+                def kill(self):
+                    return None
+
+            def fake_popen(command, **kwargs):
+                Path(command[-1]).mkdir(parents=True)
+                return FakeProcess()
+
+            with patch("opensmartphone.hub_service.subprocess.Popen", side_effect=fake_popen):
+                job = service.start_download("libqmi")
+                service._jobs[job["id"]]["thread"].join(timeout=5)
+            self.assertEqual(service.job_status(job["id"])["status"], "failed")
+            self.assertFalse((Path(tmp) / "libqmi").exists())
 
     def test_duplicate_download_is_blocked_without_network(self):
         with tempfile.TemporaryDirectory() as tmp:

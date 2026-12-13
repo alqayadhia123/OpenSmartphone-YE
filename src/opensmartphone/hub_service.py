@@ -101,6 +101,9 @@ class HubService:
             )
             with self._lock:
                 job["process"] = process
+                cancel_immediately = job["cancel_requested"]
+            if cancel_immediately and process.poll() is None:
+                process.terminate()
             assert process.stderr is not None
             for line in process.stderr:
                 with self._lock:

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Open Source Hub
+Name[ar]=مركز المصادر المفتوحة
+Comment=Browse and download open-source libraries and projects
+Comment[ar]=استكشاف وتنزيل المكتبات والمشاريع مفتوحة المصدر
+Exec=xdg-open http://127.0.0.1:8765/
+TryExec=xdg-open
+Icon=applications-internet
+Terminal=false
+Categories=Network;Development;
+StartupNotify=true

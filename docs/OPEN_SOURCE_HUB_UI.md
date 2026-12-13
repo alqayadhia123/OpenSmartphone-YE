@@ -14,6 +14,23 @@ PYTHONPATH=src python -m opensmartphone.hub_server --host 127.0.0.1 --port 8765
 
 Then open http://127.0.0.1:8765/ on the same device. Stop the service with Ctrl+C.
 
+## Add a launcher icon (Linux phone image)
+
+On a systemd-based Linux phone image, run this one-time, unprivileged installer from the repository root:
+
+```sh
+sh scripts/install_hub_user.sh
+```
+
+It creates a dedicated Python virtual environment under the current user, installs the project there, copies a hardened user-level systemd unit and a desktop launcher into the user profile, then enables the service. No sudo/root operation is used. The Open Source Hub icon opens the local web UI in the device browser; the service starts at user login. Use the user service manager to stop or inspect it:
+
+```sh
+systemctl --user status opensmartphone-hub.service
+systemctl --user stop opensmartphone-hub.service
+```
+
+The installer requires Python venv support, pip/build access for the local project, and systemd user services. On images without systemd, use the manual module command above or package a native service for that init system.
+
 After installing the Python package, the CLI entry point is also available:
 
 ```sh

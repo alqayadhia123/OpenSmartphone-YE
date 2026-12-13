@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .hub_service import HubService
 
-UI_FILE = Path(__file__).resolve().parents[2] / "prototype" / "ui" / "index.html"
+UI_FILE = Path(__file__).resolve().parent / "ui" / "index.html"
 
 
 def make_handler(service):
@@ -41,13 +41,17 @@ def make_handler(service):
             self.wfile.write(body)
 
         def _allowed_origin(self):
-            host = self.headers.get("Host", "").split(":")[0].strip("[]").lower()
-            if host not in ("127.0.0.1", "localhost"):
+            try:
+                host_info = urlparse("//" + self.headers.get("Host", ""))
+                host = (host_info.hostname or "").lower()
+                if host not in ("127.0.0.1", "localhost") or host_info.port not in (None, self.server.server_port):
+                    return False
+            except ValueError:
                 return False
             origin = self.headers.get("Origin")
             if origin:
                 parsed = urlparse(origin)
-                if parsed.hostname not in ("127.0.0.1", "localhost"):
+                if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost"):
                     return False
                 if parsed.port not in (None, self.server.server_port):
                     return False

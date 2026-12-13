@@ -2,7 +2,7 @@
 
 Evidence-first, modular, repairable smartphone engineering project.
 
-> Status: v0.3.0 development branch. The modem simulator is synthetic only. No hardware prototype, cellular call path, Linux phone image, battery system, or Android port has been validated.
+> Status: v0.3.0 development branch. Prototype 0.1 is an approved engineering direction, not a built device. The modem simulator is synthetic only. No hardware prototype, cellular call path, Linux phone image, battery system, or Android port has been validated.
 
 ## Run checks
 
@@ -11,7 +11,7 @@ Requires Python 3.10+; no third-party Python dependencies are required.
 ```sh
 sh scripts/run_tests.sh
 # Windows:
-scripts\run_tests.bat
+scripts\\run_tests.bat
 # Mock modem only:
 PYTHONPATH=src python -m opensmartphone.cli modem-sim registered
 # Read-only host tool inventory:
@@ -25,6 +25,16 @@ python scripts/check_kicad.py
 ```
 
 The simulator never accesses a modem, SIM, serial port, network or RF transmitter. The optional modem probe calls only `mmcli -L`; it does not register, connect, send SMS or transmit.
+
+## Prototype 0.1 direction
+
+The approved sequence is a modular bench prototype: ARM compute candidate + independent replaceable cellular modem + separately validated display/touch + peripherals. Raspberry Pi Compute Module is an evaluation candidate only, not a frozen hardware choice. Cellular selection is blocked on Yemen operator/network confirmation. Early bring-up uses documented carrier power with a current-limited bench supply; no custom battery/charger circuit is approved.
+
+- [Prototype 0.1 execution plan](docs/PROTOTYPE_V0_1_PLAN.md)
+- [Subsystem interface matrix](docs/PROTOTYPE_INTERFACE_MATRIX.md)
+- [Engineering decision log](docs/DECISION_LOG.md)
+
+Linux boot and basic I/O come before display/touch integration, cellular data, voice/SMS, battery design, custom PCB and enclosure. Android/AOSP is deferred until board-specific BSP, kernel, device tree, HAL and boot-chain support are proven.
 
 ## KiCad hardware design and fabrication
 

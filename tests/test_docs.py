@@ -23,7 +23,7 @@ class DocumentationTests(unittest.TestCase):
                 self.assertTrue((ROOT / name).is_file())
 
     def test_local_markdown_links_resolve(self):
-        pattern = re.compile(r"\\[[^\\]]*\\]\\(([^)]+)\\)")
+        pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         for path in ROOT.rglob("*.md"):
             for target in pattern.findall(path.read_text(encoding="utf-8")):
                 if target.startswith(("https://", "http://", "mailto:", "#")):

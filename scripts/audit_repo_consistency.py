@@ -13,6 +13,13 @@ REQUIRED_FILES = (
     "docs/ENGINEERING_RISK_REGISTER.md",
     "docs/TRACEABILITY_AND_EXIT_GATES.md",
     "data/measurements/cm5_bench_power_template.csv",
+    "docs/OPEN_SOURCE_HUB_UI.md",
+    "src/opensmartphone/hub_service.py",
+    "src/opensmartphone/hub_server.py",
+    "src/opensmartphone/ui/index.html",
+    "src/opensmartphone/ui/app.css",
+    "src/opensmartphone/ui/app.js",
+    "tests/test_hub_service.py",
 )
 
 def main() -> int:

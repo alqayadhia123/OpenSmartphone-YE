@@ -15,7 +15,7 @@ def make_handler(service):
         server_version = "OpenSmartphoneHub/0.1"
 
         def log_message(self, fmt, *args):
-            print("OpenSourceHub:", fmt % args)
+            return
 
         def _json(self, status, value):
             body = json.dumps(value, ensure_ascii=False).encode("utf-8")

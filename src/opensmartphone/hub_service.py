@@ -201,6 +201,8 @@ class HubService:
     def downloads(self):
         rows = []
         for resource_id, item in self._by_id.items():
+            if (self.root / resource_id).is_symlink():
+                continue
             path = self._destination(resource_id)
             manifest = path / "OPENSOURCE_HUB_PROVENANCE.json"
             if not path.is_dir() or not manifest.is_file():

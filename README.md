@@ -20,6 +20,10 @@ PYTHONPATH=src python -m opensmartphone.cli doctor
 
 The simulator never accesses a modem, SIM, serial port, network or RF transmitter.
 
+## Engineering documentation
+
+The engineering baseline and verification plan are maintained in the [documentation index](docs/README.md). The documents distinguish implemented code from proposed design, candidate hardware and unverified regional capabilities.
+
 ## Architecture direction
 
 ARM compute platform + touchscreen + independently selected cellular modem + Linux mobile stack. Board, modem, display, power and RF components remain TBD until datasheets, regional operator support and safety constraints are verified.

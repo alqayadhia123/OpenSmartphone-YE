@@ -20,6 +20,10 @@ REQUIRED_FILES = (
     "src/opensmartphone/ui/app.css",
     "src/opensmartphone/ui/app.js",
     "tests/test_hub_service.py",
+    "scripts/install_hub_user.sh",
+    "packaging/systemd/user/opensmartphone-hub.service",
+    "packaging/desktop/opensmartphone-hub.desktop",
+    "pyproject.toml",
 )
 
 def main() -> int:

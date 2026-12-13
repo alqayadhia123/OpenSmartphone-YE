@@ -112,3 +112,15 @@ PYTHONPATH=src python -m opensmartphone.cli resource-list
 PYTHONPATH=src python -m opensmartphone.cli resource-download libqmi
 ```
 
+
+## v0.4 architecture and hardware evidence pack
+
+- [Repository governance and SSOT](docs/REPOSITORY_GOVERNANCE_AND_SSOT.md)
+- [Subsystem ICD and power sequencing](docs/SUBSYSTEM_INTERFACE_MATRIX.md)
+- [Transient power and bench protocol](docs/TRANSIENT_POWER_AND_BENCH_PROTOCOL.md)
+- [Yemen regional cellular validation](docs/REGIONAL_CELLULAR_VALIDATION_YE.md)
+- [Engineering risk register](docs/ENGINEERING_RISK_REGISTER.md)
+- [Requirements traceability and exit gates](docs/TRACEABILITY_AND_EXIT_GATES.md)
+- [Blank CM5 power measurement template](data/measurements/cm5_bench_power_template.csv)
+
+All hardware values are provisional until matched to exact board/module datasheets and physical measurement. No hardware gate is passed by these documents alone.

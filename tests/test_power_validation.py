@@ -19,6 +19,7 @@ class PowerValidationTests(unittest.TestCase):
             "scripts/phone_connectivity_diagnostics.sh",
             "hardware/power-validation/THERMAL_STABILITY.md",
             "docs/PHONE_CONNECTIVITY_BRINGUP.md",
+            "docs/MMCLI_SIM_SMS_VOICE_TEST.md",
         ):
             with self.subTest(name=name):
                 path = ROOT / name
@@ -83,6 +84,13 @@ class PowerValidationTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_mmcli_guide_covers_pin_puk_sms_and_voice_safety(self):
+        guide = (ROOT / "docs/MMCLI_SIM_SMS_VOICE_TEST.md").read_text(encoding="utf-8")
+        for term in ("--puk", "--pin", "--messaging-create-sms", "--voice-create-call", "--accept", "two-way audio", "Never guess PIN or PUK"):
+            with self.subTest(term=term):
+                self.assertIn(term, guide)
+        self.assertIn("NOT TESTED", guide)
 
 
 if __name__ == "__main__":

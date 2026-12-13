@@ -4,7 +4,7 @@ Review date: 2026-12-13. GitHub repository metadata and selected root files were
 
 | Project | Source | Inspected evidence | License status | Decision |
 |---|---|---|---|---|
-| SPIRIT smartphone | https://github.com/SPIRIT-org/SPIRIT | README describes a smartphone in development; root LICENSE lookup returned 404. README links to V3lectronics wiki and contribution material; canonical ownership relationship needs confirmation. | NOASSERTION | Reference only; no copying. |
+| SPIRIT smartphone | https://github.com/SPIRIT-org/SPIRIT | README describes a smartphone in development; root LICENSE lookup returned 404. README links to V3lectronics wiki and contribution material; canonical ownership/relationship needs confirmation. | NOASSERTION | Reference only; no copying. |
 | OURS Project | https://github.com/evanman83/OURS-project | README says v1 completed in 2024 and v2 in progress; root LICENSE is GPL version 3. | GPL-3.0 | Build reference; no files copied. |
 | Phosh | https://github.com/PhoshMobi/phosh | README describes Wayland mobile shell, states GPL-3.0-or-later; COPYING fetched. | GPL-3.0-or-later | Candidate shell on supported board. |
 | ModemManager | https://github.com/linux-mobile-broadband/ModemManager | README describes DBus modem abstraction, SPDX GPL-2.0-or-later; COPYING fetched. | GPL-2.0-or-later | Candidate modem control layer. |

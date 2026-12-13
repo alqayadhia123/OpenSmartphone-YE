@@ -36,6 +36,10 @@ The approved sequence is a modular bench prototype: ARM compute candidate + inde
 
 Linux boot and basic I/O come before display/touch integration, cellular data, voice/SMS, battery design, custom PCB and enclosure. Android/AOSP is deferred until board-specific BSP, kernel, device tree, HAL and boot-chain support are proven.
 
+## CM5 power validation
+
+The first bench power-validation platform is the official CM5 IO Board with CM5. The protocol covers safe 5 V rail probing, oscilloscope capture, read-only software evidence collection, repeatable test records and explicit PASS/FAIL/BLOCKED criteria. No physical power measurements have been performed yet. See [CM5 power validation](hardware/power-validation/README.md), [test protocol](hardware/power-validation/TEST_PROTOCOL.md), and [measurement CSV template](hardware/power-validation/MEASUREMENT_TEMPLATE.csv).
+
 ## KiCad hardware design and fabrication
 
 See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), [component catalogue](data/components/README.md), and [fabrication release procedure](docs/KICAD_FABRICATION_RELEASE.md).

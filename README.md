@@ -44,6 +44,15 @@ The first bench power-validation platform is the official CM5 IO Board with CM5.
 
 The [connectivity bring-up guide](docs/PHONE_CONNECTIVITY_BRINGUP.md) defines isolated Wi-Fi, Bluetooth, cellular-data, voice/SMS, contacts, phone UI and combined-load gates. The read-only inventory script is [scripts/phone_connectivity_diagnostics.sh](scripts/phone_connectivity_diagnostics.sh); it discovers host interfaces and saves a report with a SHA-256 manifest but does not enable radios, connect, pair or transmit. Physical radio, SIM, voice and application validation remain NOT TESTED until evidence is collected on the CM5IO and exact peripherals. Do not assume the CM5 SKU includes wireless, or that LTE data support implies voice/VoLTE support. See the [mmcli SIM PIN/PUK, SMS and voice test procedure](docs/MMCLI_SIM_SMS_VOICE_TEST.md) for guarded local commands and evidence criteria.
 
+## ModemManager read-only integration
+
+The read-only Python adapter provides `modem-probe` and `modem-inspect INDEX` commands. It normalizes selected ModemManager JSON fields while omitting common SIM/device identifiers. A single snapshot is labeled `BENCH_PARTIAL`; it does not prove packet data, SMS, voice, VoLTE or RF compliance. See [ModemManager adapter documentation](docs/MODEMMANAGER_ADAPTER.md). Example:
+
+```sh
+PYTHONPATH=src python -m opensmartphone.cli modem-probe
+PYTHONPATH=src python -m opensmartphone.cli modem-inspect 0
+```
+
 ## Open-source references and LTE benchmark
 
 Reference-project review and reuse boundaries are documented in [REFERENCE_PROJECT_COMPARISON.md](docs/REFERENCE_PROJECT_COMPARISON.md). An anonymized, aggregated LTE dataset from the MIT-licensed [Altair project](https://github.com/jbejart/Altair) is included under [data/benchmarks/altair_lte](data/benchmarks/altair_lte/README.md), with upstream attribution and license. It is external reference data, not CM5 or Yemen field evidence.

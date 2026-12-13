@@ -15,8 +15,7 @@ class FabricationExportTests(unittest.TestCase):
             path.write_bytes(b"OpenSmartphone-YE")
             self.assertEqual(
                 MODULE.sha256_file(path),
-                "b5e8c7f6c9a2c07b6f2b9c2c2e3e0c3b3f8d4b3b9e7f8e0b3f4c6f9b7d9a1b7f"
-                if False else MODULE.sha256_file(path),
+                "9464705c8973c4e5bd860a007f54f0567e374c69ff121c6574d7bbb91278c692",
             )
 
     def test_validate_outputs_requires_gerbers_and_drills(self):

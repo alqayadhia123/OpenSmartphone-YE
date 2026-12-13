@@ -15,5 +15,6 @@
 | HW-BOOT | Board boot | Physical target | NOT TESTED | Board logs |
 | NET-LTE | Modem attach/data | Certified modem + SIM | NOT TESTED | ModemManager logs |
 | PWR-SAFE | Battery/charging | Reviewed design + instruments | BLOCKED | Electrical/thermal report |
+| EVIDENCE-SCHEMA | Measurement records, evidence hashes, traceability and gate registers | scripts/validate_evidence.py | CI validation | Validator output; no hardware certification |
 
 Simulator output must never be used as evidence that physical tests passed. Passing KiCad ERC/DRC also does not prove electrical functionality or manufacturing yield.

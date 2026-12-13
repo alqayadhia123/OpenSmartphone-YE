@@ -38,7 +38,7 @@ Linux boot and basic I/O come before display/touch integration, cellular data, v
 
 ## CM5 power validation
 
-The first bench power-validation platform is the official CM5 IO Board with CM5. The protocol covers safe 5 V rail probing, oscilloscope capture, read-only software evidence collection, repeatable test records and explicit PASS/FAIL/BLOCKED criteria. No physical power measurements have been performed yet. See [CM5 power validation](hardware/power-validation/README.md), [test protocol](hardware/power-validation/TEST_PROTOCOL.md), and [measurement CSV template](hardware/power-validation/MEASUREMENT_TEMPLATE.csv).
+The first bench power-validation platform is the official CM5 IO Board with CM5. The protocol covers safe 5 V rail probing, oscilloscope capture, read-only software evidence collection, repeatable test records and explicit PASS/FAIL/BLOCKED criteria. No physical power measurements have been performed yet. See [CM5 power validation](hardware/power-validation/README.md), [test protocol](hardware/power-validation/TEST_PROTOCOL.md), and [measurement CSV template](hardware/power-validation/MEASUREMENT_TEMPLATE.csv). The bounded USB filesystem/power-observation script is [scripts/usb_power_test.sh](scripts/usb_power_test.sh); see [how to interpret its logs](hardware/power-validation/USB_TEST_RESULTS.md). A clean software result is not electrical certification and does not measure source current.
 
 ## KiCad hardware design and fabrication
 

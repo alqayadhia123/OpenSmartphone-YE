@@ -92,6 +92,33 @@ class PowerValidationTests(unittest.TestCase):
                 self.assertIn(term, guide)
         self.assertIn("NOT TESTED", guide)
 
+    def test_unified_evidence_validator_passes_empty_templates(self):
+        result = subprocess.run(
+            ["python", str(ROOT / "scripts/validate_evidence.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("EVIDENCE_SCHEMA_VALIDATION=PASS", result.stdout)
+        self.assertIn("no hardware or gate certification", result.stdout)
+
+    def test_unified_evidence_schema_and_registers_exist(self):
+        for name in (
+            "docs/EVIDENCE_SCHEMA.md",
+            "docs/TRACEABILITY_MATRIX.csv",
+            "docs/VERIFICATION_GATES.csv",
+            "docs/VERIFICATION_GATES.md",
+            "scripts/validate_evidence.py",
+        ):
+            with self.subTest(name=name):
+                path = ROOT / name
+                self.assertTrue(path.is_file())
+                self.assertGreater(path.stat().st_size, 0)
+        schema = (ROOT / "docs/EVIDENCE_SCHEMA.md").read_text(encoding="utf-8")
+        for level in ("ASSUMED", "SIMULATED", "BENCH_PARTIAL", "VERIFIED_PHYSICAL"):
+            self.assertIn(level, schema)
+
 
 if __name__ == "__main__":
     unittest.main()

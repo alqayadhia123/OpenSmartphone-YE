@@ -2,10 +2,14 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from threading import Thread
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 
 from opensmartphone.hub_service import HubService
-from opensmartphone.hub_server import serve
+from opensmartphone.hub_server import make_handler, serve
 
 
 class HubServiceTests(unittest.TestCase):
@@ -71,6 +75,26 @@ class HubServiceTests(unittest.TestCase):
                 self.assertEqual(first["status"], "queued")
                 with self.assertRaises(FileExistsError):
                     service.start_download("libqmi")
+
+    def test_server_serves_ui_and_rejects_foreign_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            service = HubService(Path(tmp))
+            server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                base = "http://127.0.0.1:" + str(server.server_port)
+                with urlopen(base + "/", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn("مركز المصادر المفتوحة", response.read().decode("utf-8"))
+                request = Request(base + "/api/resources", headers={"Host":"attacker.example"})
+                with self.assertRaises(HTTPError) as caught:
+                    urlopen(request, timeout=3)
+                self.assertEqual(caught.exception.code, 403)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=3)
 
     def test_server_refuses_non_loopback_bind(self):
         with self.assertRaises(ValueError):

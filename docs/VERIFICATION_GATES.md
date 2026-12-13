@@ -1,6 +1,6 @@
 # Verification gates and stage exit criteria
 
-Gate definitions live in VERIFICATION_GATES.csv; requirement-to-test links live in TRACEABILITY_MATRIX.csv.
+Gate definitions live in VERIFICATION_GATES.csv; requirement-to-test links live in TRACEABILITY_MATRIX.csv. G0 is an administrative/document-control gate, not a physical test; its ASSUMED level is an explicit N/A sentinel and must never be cited as evidence for a hardware requirement. G1-G6 require physical evidence for hardware exit.
 
 ## Gate state semantics
 - NOT_OPEN: prerequisites not met or stage not authorized.

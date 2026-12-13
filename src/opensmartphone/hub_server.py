@@ -27,6 +27,19 @@ def make_handler(service):
             self.end_headers()
             self.wfile.write(body)
 
+        def _asset(self, path, content_type):
+            try:
+                body = path.read_bytes()
+            except OSError:
+                return self._json(500, {"error": "Hub UI asset is missing"})
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(body)
+
         def _allowed_origin(self):
             host = self.headers.get("Host", "").split(":")[0].strip("[]").lower()
             if host not in ("127.0.0.1", "localhost"):
@@ -55,17 +68,11 @@ def make_handler(service):
                 return self._json(403, {"error": "Localhost origin required"})
             parsed = urlparse(self.path)
             if parsed.path in ("/", "/index.html"):
-                try:
-                    body = UI_FILE.read_bytes()
-                except OSError:
-                    return self._json(500, {"error": "Hub UI asset is missing"})
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:")
-                self.send_header("X-Content-Type-Options", "nosniff")
-                self.end_headers()
-                return self.wfile.write(body)
+                return self._asset(UI_FILE, "text/html; charset=utf-8")
+            if parsed.path == "/app.css":
+                return self._asset(UI_FILE.with_name("app.css"), "text/css; charset=utf-8")
+            if parsed.path == "/app.js":
+                return self._asset(UI_FILE.with_name("app.js"), "application/javascript; charset=utf-8")
             if parsed.path == "/api/resources":
                 args = parse_qs(parsed.query)
                 return self._json(200, {"items": service.search(
@@ -111,7 +118,7 @@ def make_handler(service):
                     return self._json(404, {"error": str(exc)})
                 except (ValueError, KeyError) as exc:
                     return self._json(400, {"error": str(exc)})
-            return self._json(404, {"error": "Not found")
+            return self._json(404, {"error": "Not found"})
 
     return Handler
 
@@ -121,7 +128,7 @@ def serve(host="127.0.0.1", port=8765, root=None):
         raise ValueError("Open Source Hub server must bind to loopback only")
     service = HubService(root=root) if root is not None else HubService()
     server = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"Open Source Hub UI: http://127.0.0.1:{server.server_port}/")
+    print("Open Source Hub UI: http://127.0.0.1:{}/".format(server.server_port))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

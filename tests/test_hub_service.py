@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 
 from opensmartphone.hub_service import HubService
-from opensmartphone.hub_server import make_handler, serve
+from opensmartphone.hub_server import UI_FILE, make_handler, serve
 from opensmartphone.cli import main
 
 
@@ -101,6 +101,11 @@ class HubServiceTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as caught:
             main(["hub-ui", "--help"])
         self.assertEqual(caught.exception.code, 0)
+
+    def test_packaged_ui_assets_are_present(self):
+        self.assertTrue(UI_FILE.is_file())
+        self.assertTrue(UI_FILE.with_name("app.css").is_file())
+        self.assertTrue(UI_FILE.with_name("app.js").is_file())
 
     def test_server_refuses_non_loopback_bind(self):
         with self.assertRaises(ValueError):

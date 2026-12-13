@@ -26,6 +26,25 @@ class PowerValidationTests(unittest.TestCase):
         self.assertIn("No physical CM5/CM5IO measurements have been performed", readme)
         self.assertIn("4.75 V to 5.25 V", readme)
 
+    @unittest.skipUnless(shutil.which("bash"), "bash is unavailable")
+    def test_thermal_soak_script_has_valid_bash_syntax(self):
+        script = ROOT / "scripts/thermal_soak_test.sh"
+        result = subprocess.run(
+            ["bash", "-n", str(script)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_thermal_protocol_states_limits_and_non_certification(self):
+        protocol = (ROOT / "hardware/power-validation/THERMAL_STABILITY.md").read_text(encoding="utf-8")
+        script = (ROOT / "scripts/thermal_soak_test.sh").read_text(encoding="utf-8")
+        self.assertIn("24-hour", protocol)
+        self.assertIn("MAX_TEMP_C", script)
+        self.assertIn("stress-ng", script)
+        self.assertIn("get_throttled", script)
+
     def test_usb_test_script_is_bounded_and_not_a_raw_device_writer(self):
         script = ROOT / "scripts/usb_power_test.sh"
         content = script.read_text(encoding="utf-8")

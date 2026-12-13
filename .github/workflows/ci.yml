@@ -17,6 +17,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Unit tests
         run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: LTE benchmark CLI smoke test
+        run: python scripts/analyze_lte_benchmark.py --out artifacts/lte-benchmark-ci
       - name: Documentation checks
         run: python scripts/check_docs.py
       - name: CLI smoke test

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Open Source Hub | OpenSmartphone-YE</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">OS</div><div><div class="eyebrow">OPENSMARTPHONE-YE</div><h1>مركز المصادر المفتوحة</h1><p>مكتبات ومشاريع النظام والهاتف</p></div></div><div class="status" id="connection">جارٍ الاتصال…</div></header>
+<nav class="tabs" aria-label="أقسام المركز"><button class="tab" data-tab="catalog" aria-selected="true">استكشاف</button><button class="tab" data-tab="downloads" aria-selected="false">تنزيلاتي</button></nav>
+<section id="catalogView">
+<div class="hero"><h2>مصادرك التقنية في مكان واحد</h2><p>ابحث عن المشاريع والمكتبات، راجع المصدر والترخيص، ثم نزّل نسخة المصدر إلى مساحة الهاتف.</p></div>
+<div class="searchrow"><input id="search" class="field" type="search" placeholder="ابحث عن مكتبة أو مشروع…" autocomplete="off"><select id="category" class="field"><option value="all">كل التصنيفات</option></select></div>
+<div class="sectionhead"><h2>كتالوج المشاريع</h2><span id="resultCount" class="muted"></span></div>
+<div id="catalog" class="grid"><div class="empty">تحميل الكتالوج…</div></div>
+</section>
+<section id="downloadsView" class="hidden">
+<div class="hero"><h2>إدارة الملفات المنزّلة</h2><p>المجلدات التي نزّلها المركز فقط تظهر هنا. يمكنك مراجعة بصمة المصدر وحذف نسخة محلية.</p></div>
+<div id="storage" class="storage">قراءة مساحة التخزين…</div>
+<div class="sectionhead"><h2>المشاريع المحفوظة</h2><button id="refreshDownloads">تحديث</button></div>
+<div id="downloads"><div class="empty">لا توجد تنزيلات بعد.</div></div>
+</section>
+<div class="notice">تنبيه أمني: تنزيل المصدر لا يعني أنه آمن أو متوافق أو مرخّص لإعادة التوزيع. لا يقوم هذا المركز ببناء البرامج أو تثبيتها أو تشغيلها.</div>
+<div class="footer">Open Source Hub · Local-only service · لا تُرسل ملفاتك إلى خادم خارجي</div>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="sheet"><button class="close" id="closeModal">إغلاق</button><div id="modalBody"></div></div></div>
+</body></html>

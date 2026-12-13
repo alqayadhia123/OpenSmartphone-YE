@@ -50,7 +50,7 @@ The read-only Python adapter provides `modem-probe` and `modem-inspect INDEX` co
 
 ```sh
 PYTHONPATH=src python -m opensmartphone.cli modem-probe
-PYTHONPATH=src python -m opensmartphone.cli modem-inspect 0
+PYTHONPATH=src python -m opensmartphone.cli modem-inspect 0\n# Store a privacy-minimized BENCH_PARTIAL observation in SQLite:\nPYTHONPATH=src python -m opensmartphone.cli modem-record 0 --db artifacts/modem-observations.sqlite3
 ```
 
 ## Open-source references and LTE benchmark

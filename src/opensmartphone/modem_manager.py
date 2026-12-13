@@ -31,7 +31,7 @@ def _pick(flat, suffixes):
 def _signal_percent(value):
     if isinstance(value, Mapping): value = value.get("value", value.get("quality"))
     if isinstance(value, str):
-        match = re.search(r"(-?\\d+(?:\\.\\d+)?)", value)
+        match = re.search(r"(-?\d+(?:\.\d+)?)", value)
         value = match.group(1) if match else None
     try: number = float(value)
     except (TypeError, ValueError): return None
@@ -52,6 +52,6 @@ def inspect_modem(index, timeout=10):
     registration = _pick(flat, ("modem.generic.registration-state","generic.registration-state"))
     operator = _pick(flat, ("modem.generic.operator-name","generic.operator-name"))
     access = _pick(flat, ("modem.generic.access-technologies","generic.access-technologies"))
-    signal = _pick(flat, ("modem.generic.signal-quality","generic.signal-quality"))
+    signal = _pick(flat, ("modem.generic.signal-quality.value","generic.signal-quality.value","modem.generic.signal-quality","generic.signal-quality"))
     if isinstance(signal, Mapping): signal = signal.get("value", signal.get("quality"))
     return {"status":"ok","evidence_level":"BENCH_PARTIAL","modem_index":index,"state":state,"registration":registration,"operator":operator,"access_technologies":access,"signal_quality_percent":_signal_percent(signal),"privacy":"IMEI/IMSI/ICCID/MSISDN and raw modem JSON are not returned","note":"Read-only snapshot; not proof of data, voice, SMS or RF compliance."}

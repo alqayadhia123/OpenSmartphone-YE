@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DocumentationTests(unittest.TestCase):
     def test_required_docs_exist(self):
-        for name in ("README.md", "docs/ARCHITECTURE.md", "docs/REQUIREMENTS.md", "docs/research/SOURCE_REGISTER.md", "tests/README.md"):
+        for name in ("README.md", "docs/ARCHITECTURE.md", "docs/REQUIREMENTS.md", "docs/research/SOURCE_REGISTER.md", "tests/README.md", "docs/KICAD_LEARNING_PATH.md", "docs/research/KICAD_PROJECT_REVIEW.md", "hardware/kicad/learning/led_indicator/BOM.csv", "data/components/catalog.csv"):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).is_file())
 

@@ -59,6 +59,8 @@ Replace the example address with the discovered device address. Acceptance requi
 
 ## 3. Cellular modem discovery and data
 
+Raspberry Pi OS uses ModemManager (when installed and enabled) to expose supported cellular modem control through `mmcli`; NetworkManager can manage the data connection. Confirm both services and the modem driver are present before configuring a profile.
+
 First identify exact modem model, firmware, USB IDs, antenna requirements, SIM form factor and operator compatibility. Do not buy or select a modem based on LTE band tables alone. Yemen operator technology, bands, SIM provisioning, APN, VoLTE/IMS and voice fallback must be confirmed with each operator and tested using that operator's SIM at the target location.
 
 Discovery only:

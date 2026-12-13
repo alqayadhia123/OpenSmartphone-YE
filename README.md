@@ -42,7 +42,7 @@ The first bench power-validation platform is the official CM5 IO Board with CM5.
 
 ## CM5 connectivity and phone bring-up
 
-The [connectivity bring-up guide](docs/PHONE_CONNECTIVITY_BRINGUP.md) defines isolated Wi-Fi, Bluetooth, cellular-data, voice/SMS, contacts, phone UI and combined-load gates. The read-only inventory script is [scripts/phone_connectivity_diagnostics.sh](scripts/phone_connectivity_diagnostics.sh); it discovers host interfaces and saves a report with a SHA-256 manifest but does not enable radios, connect, pair or transmit. Physical radio, SIM, voice and application validation remain NOT TESTED until evidence is collected on the CM5IO and exact peripherals. Do not assume the CM5 SKU includes wireless, or that LTE data support implies voice/VoLTE support.
+The [connectivity bring-up guide](docs/PHONE_CONNECTIVITY_BRINGUP.md) defines isolated Wi-Fi, Bluetooth, cellular-data, voice/SMS, contacts, phone UI and combined-load gates. The read-only inventory script is [scripts/phone_connectivity_diagnostics.sh](scripts/phone_connectivity_diagnostics.sh); it discovers host interfaces and saves a report with a SHA-256 manifest but does not enable radios, connect, pair or transmit. Physical radio, SIM, voice and application validation remain NOT TESTED until evidence is collected on the CM5IO and exact peripherals. Do not assume the CM5 SKU includes wireless, or that LTE data support implies voice/VoLTE support. See the [mmcli SIM PIN/PUK, SMS and voice test procedure](docs/MMCLI_SIM_SMS_VOICE_TEST.md) for guarded local commands and evidence criteria.
 
 ## KiCad hardware design and fabrication
 

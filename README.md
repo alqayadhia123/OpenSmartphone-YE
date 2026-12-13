@@ -14,11 +14,13 @@ sh scripts/run_tests.sh
 scripts\run_tests.bat
 # Mock modem only:
 PYTHONPATH=src python -m opensmartphone.cli modem-sim registered
-# Read-only host probe:
+# Read-only host tool inventory:
 PYTHONPATH=src python -m opensmartphone.cli doctor
+# Optional live ModemManager discovery (read-only):
+PYTHONPATH=src python -m opensmartphone.cli modem-probe
 ```
 
-The simulator never accesses a modem, SIM, serial port, network or RF transmitter.
+The simulator never accesses a modem, SIM, serial port, network or RF transmitter. The optional probe calls only `mmcli -L`; it does not register, connect, send SMS or transmit.
 
 ## Architecture direction
 

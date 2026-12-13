@@ -21,6 +21,8 @@ jobs:
         run: python scripts/analyze_lte_benchmark.py --out artifacts/lte-benchmark-ci
       - name: Documentation checks
         run: python scripts/check_docs.py
+      - name: Repository consistency audit
+        run: python scripts/audit_repo_consistency.py
       - name: CLI smoke test
         run: PYTHONPATH=src python -m opensmartphone.cli modem-sim registered
       - name: Fabrication exporter CLI help

@@ -25,13 +25,21 @@ def main(argv=None):
     record.add_argument("index")
     record.add_argument("--db", default="artifacts/modem-observations.sqlite3")
 
+    hub = sub.add_parser("hub-ui", help="run the local Open Source Hub phone interface")
+    hub.add_argument("--host", default="127.0.0.1")
+    hub.add_argument("--port", type=int, default=8765)
+
     sub.add_parser("resource-list", help="list curated upstream open-source resources")
     download = sub.add_parser("resource-download", help="clone an upstream source repository; does not install it")
     download.add_argument("resource_id")
 
     args = parser.parse_args(argv)
 
-    if args.command == "resource-list":
+    if args.command == "hub-ui":
+        from .hub_server import serve
+        serve(args.host, args.port)
+        return 0
+    elif args.command == "resource-list":
         output = list_resources()
     elif args.command == "resource-download":
         output = download_resource(args.resource_id)

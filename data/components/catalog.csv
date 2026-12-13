@@ -1,0 +1,4 @@
+component_id,category,reference,description,value,manufacturer,mpn,footprint_candidate,datasheet_url,license_or_provenance,status,project_use
+EDU-001,connector,J1,2-pin DC input connector,5V input,TBD,TBD,TBD,TBD,User-created generic record,NOT_SELECTED,KiCad LED learning exercise only
+EDU-002,resistor,R1,Current limiting resistor,330 ohm,TBD,TBD,TBD,TBD,User-created generic record,GENERIC_TRAINING_ONLY,KiCad LED learning exercise only
+EDU-003,led,D1,Red indicator LED,2.0V Vf assumption,TBD,TBD,TBD,TBD,User-created generic record,GENERIC_TRAINING_ONLY,KiCad LED learning exercise only

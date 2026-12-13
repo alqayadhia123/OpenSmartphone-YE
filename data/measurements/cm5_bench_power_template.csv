@@ -1,0 +1,2 @@
+run_id,timestamp_utc,operator,board_revision,ambient_temp_c,psu_model,psu_set_v,psu_limit_a,rail_name,v_min_v,v_nominal_v,v_max_v,ripple_vpp_mv,i_avg_a,i_peak_a,max_surface_temp_c,throttled_hex,test_script,instrument_id,verdict,notes
+RUN-TEMPLATE,,,,,,,,,,,,,,,,,,,TEMPLATE_ONLY,Blank template; replace with calibrated measurements and preserve raw captures

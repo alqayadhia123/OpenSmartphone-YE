@@ -2,6 +2,10 @@
 
 **Status:** test procedure and software collector only. No physical CM5/CM5IO measurements have been performed.
 
+## Unified evidence records
+
+Use the extended [measurement template](MEASUREMENT_TEMPLATE.csv) with one row per metric. The common contract defines ASSUMED, SIMULATED, BENCH_PARTIAL and VERIFIED_PHYSICAL levels, mandatory metadata, relative evidence paths and SHA-256 verification. The repository validator is `python scripts/validate_evidence.py`. It checks record structure and hashes only; it does not certify electrical performance or approve a gate. See [evidence schema](../../docs/EVIDENCE_SCHEMA.md), [traceability matrix](../../docs/TRACEABILITY_MATRIX.csv), and [verification gates](../../docs/VERIFICATION_GATES.md).
+
 ## Selected first-test platform
 
 Use a Raspberry Pi Compute Module 5 (CM5) fitted to the official Compute Module 5 IO Board (CM5IO). For the initial baseline, power CM5IO through its USB-C power input (J11) using a compatible, known-good 5 V / 5 A USB-PD supply. A 5 V / 3 A source is supported with a reduced peripheral-current allowance; do not treat it as equivalent when testing peripheral loads.

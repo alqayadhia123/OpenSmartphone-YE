@@ -64,8 +64,8 @@ class HubService:
         return destination
 
     def start_download(self, resource_id: str):
-        item = self._by_id.get(resource_id)
         destination = self._destination(resource_id)
+        item = self._by_id[resource_id]
         with self._lock:
             if destination.exists() or resource_id in self._active_resources:
                 raise FileExistsError("This project is already present or downloading")

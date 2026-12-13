@@ -11,6 +11,10 @@ REQUIRED = (
     "docs/REQUIREMENTS.md",
     "docs/research/SOURCE_REGISTER.md",
     "tests/README.md",
+    "docs/KICAD_LEARNING_PATH.md",
+    "docs/research/KICAD_PROJECT_REVIEW.md",
+    "hardware/kicad/learning/led_indicator/BOM.csv",
+    "data/components/catalog.csv",
 )
 
 def main() -> int:
@@ -27,14 +31,15 @@ def main() -> int:
             if target.startswith(("https://", "http://", "mailto:", "#")):
                 continue
             local = target.split("#", 1)[0].split("?", 1)[0]
-            if local and not (path.parent / local).exists():
-                errors.append(f"Broken local link in {path.relative_to(ROOT)}: {target}")
+            if local:
+                if not (path.parent / local).exists():
+                    errors.append(f"Broken local link in {path.relative_to(ROOT)}: {target}")
     if errors:
         print("Documentation checks: FAIL")
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"Documentation checks: PASS ({len(REQUIRED)} required docs; local links resolved)")
+    print(f"Documentation checks: PASS ({len(REQUIRED)} required files; local links resolved)")
     return 0
 
 if __name__ == "__main__":

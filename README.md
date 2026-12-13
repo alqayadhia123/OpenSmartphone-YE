@@ -96,3 +96,8 @@ Do not connect unverified battery/charging circuits or transmit with uncertified
 ## License
 
 Project-wide license is undecided. No third-party source code or KiCad board files have been copied in this scaffold. Do not redistribute combined derivative work until licensing is resolved.
+
+
+## Application Center and APK support
+
+The proposed [Application Center and application catalog](docs/APP_STORE_AND_APPLICATION_CATALOG.md) separates Linux packages from Android APKs. APKPure is documented as an optional external Android source, not a trusted system repository. The current Linux-first CM5 direction does not yet provide a validated Android runtime or APK installer; Android app installation remains gated on platform validation. No APKPure client, APK binaries, graphical store, or application installations are included at this stage.

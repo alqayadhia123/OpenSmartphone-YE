@@ -19,6 +19,9 @@ REQUIRED_FILES = (
     "src/opensmartphone/ui/index.html",
     "src/opensmartphone/ui/app.css",
     "src/opensmartphone/ui/app.js",
+    "prototype/ui/index.html",
+    "prototype/ui/app.css",
+    "prototype/ui/app.js",
     "tests/test_hub_service.py",
     "scripts/install_hub_user.sh",
     "packaging/systemd/user/opensmartphone-hub.service",
@@ -37,6 +40,16 @@ def main() -> int:
         print("FAIL: repository governance artifacts incomplete")
         for name in missing:
             print(f"  missing: {name}")
+        for error in errors:
+            print(f"  {error}")
+        return 1
+    for asset in ("index.html", "app.css", "app.js"):
+        packaged = ROOT / "src/opensmartphone/ui" / asset
+        prototype = ROOT / "prototype/ui" / asset
+        if packaged.is_file() and prototype.is_file() and packaged.read_bytes() != prototype.read_bytes():
+            errors.append(f"UI asset mirror drift: {asset}")
+    if errors:
+        print("FAIL: repository consistency errors")
         for error in errors:
             print(f"  {error}")
         return 1

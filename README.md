@@ -26,9 +26,13 @@ python scripts/check_kicad.py
 
 The simulator never accesses a modem, SIM, serial port, network or RF transmitter. The optional modem probe calls only `mmcli -L`; it does not register, connect, send SMS or transmit.
 
-## KiCad hardware design
+## KiCad hardware design and fabrication
 
-See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), and [component catalogue](data/components/README.md). The catalogue is generic training data, not an approved purchasing BOM. KiCad ERC/DRC requires `kicad-cli` and native design files.
+See [KiCad learning path](docs/KICAD_LEARNING_PATH.md), [hardware workspace](hardware/kicad/README.md), [LED exercise](hardware/kicad/learning/led_indicator/README.md), [component catalogue](data/components/README.md), and [fabrication release procedure](docs/KICAD_FABRICATION_RELEASE.md).
+
+A strict export tool is available at `scripts/export_fabrication.py`. It requires matching native KiCad project, schematic and board files; runs ERC and DRC with all severities; exports Gerber copper/mask/silkscreen/outline layers and Excellon drill files; and creates a ZIP only after the operator confirms a Gerber Viewer inspection. See [manufacturing instructions](hardware/kicad/manufacturing/README.md).
+
+The current repository still has no native KiCad board project, so no actual Gerber/Drill manufacturing archive has been generated. The catalogue is generic training data, not an approved purchasing BOM.
 
 ## Architecture direction
 

@@ -137,4 +137,4 @@ Run from the repository root:
 PYTHONPATH=src python -m opensmartphone.hub_server --host 127.0.0.1 --port 8765
 ```
 
-Open http://127.0.0.1:8765/ on the same device. The UI is browser-based and packaged with the Python project; native Phosh/GTK integration and CM5 touch-device validation remain future gates. Downloads are source-only and are never installed or executed.
+Open http://127.0.0.1:8765/ on the same device. On a systemd-based Linux phone, run `sh scripts/install_hub_user.sh` once to install the user service and application-launcher icon; afterwards the hub opens from the phone app grid without a terminal. The UI opens in the browser and is not yet a native Phosh/GTK application. CM5 touch-device validation remains pending. Downloads are source-only and are never installed or executed.

@@ -14,3 +14,6 @@ osye = "opensmartphone.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+opensmartphone = ["ui/*.html", "ui/*.css", "ui/*.js"]

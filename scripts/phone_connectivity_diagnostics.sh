@@ -14,7 +14,7 @@ run() {
   printf '\n$' >> "$REPORT"; printf ' %q' "$@" >> "$REPORT"; printf '\n' >> "$REPORT"
   if command -v "$1" >/dev/null 2>&1; then
     "$@" 2>&1 | sed -E \
-      -e 's/([Ii][Mm][Ee][Ii]|[Ii][Mm][Ss][Ii]|[Ii][Cc][Cc][Ii][Dd]|[Ss][Ii][Mm)[^[:alnum:]]*([0-9]{6,})/\1=[REDACTED]/g' \
+      -e 's/(imei|imsi|iccid|msisdn)([^[:alnum:]]*)[0-9]{6,}/\1\2[REDACTED]/Ig' \
       -e 's/\b[0-9]{15,16}\b/[REDACTED-LONG-ID]/g' >> "$REPORT"
     printf 'exit=%s\n' "${PIPESTATUS[0]}" >> "$REPORT"
   else
